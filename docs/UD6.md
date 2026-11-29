@@ -1,6 +1,7 @@
 # UNIDAD DIDÁCTICA 6: CIBERSEGURIDAD
 
 ## ÍNDICE
+
 1. La información como un activo
 2. La privacidad de la información
 3. Clasificación de la información
@@ -28,6 +29,7 @@ En la era digital, la información se ha convertido en uno de los activos más v
 Un **activo de información** es cualquier recurso que tenga valor para una organización y que contenga, procese o transmita información. Los activos de información son esenciales para el funcionamiento de las operaciones del negocio y para mantener la ventaja competitiva.
 
 **Características de un activo de información:**
+
 - Tiene valor para la organización
 - Puede ser tangible o intangible
 - Requiere protección y gestión
@@ -43,6 +45,7 @@ Los activos tangibles son aquellos que tienen una existencia física y se pueden
 **Ejemplos de activos tangibles:**
 
 **Hardware:**
+
 - **Servidores**: Equipos que almacenan y procesan grandes cantidades de datos
 - **Ordenadores personales**: PCs de escritorio y portátiles de empleados
 - **Dispositivos móviles**: Smartphones, tablets, laptops
@@ -52,6 +55,7 @@ Los activos tangibles son aquellos que tienen una existencia física y se pueden
 - **Dispositivos IoT**: Cámaras de seguridad, sensores, termostatos inteligentes
 
 **Documentación física:**
+
 - Contratos impresos
 - Expedientes de empleados
 - Documentos financieros en papel
@@ -59,12 +63,14 @@ Los activos tangibles son aquellos que tienen una existencia física y se pueden
 - Notas y borradores manuscritos
 
 **Infraestructura:**
+
 - Centros de datos (data centers)
 - Salas de servidores
 - Cableado de red
 - Sistemas de alimentación ininterrumpida (UPS)
 
 **Riesgos asociados a activos tangibles:**
+
 - Robo físico
 - Daño por desastres naturales (incendios, inundaciones)
 - Fallos de hardware
@@ -78,6 +84,7 @@ Los activos intangibles son aquellos que no tienen una existencia física pero q
 **Ejemplos de activos intangibles:**
 
 **Conocimiento:**
+
 - Know-how técnico y empresarial
 - Experiencia acumulada de empleados
 - Metodologías y procesos propietarios
@@ -86,6 +93,7 @@ Los activos intangibles son aquellos que no tienen una existencia física pero q
 - Algoritmos y código fuente
 
 **Reputación y marca:**
+
 - Imagen de marca
 - Reputación corporativa
 - Relaciones con clientes
@@ -93,6 +101,7 @@ Los activos intangibles son aquellos que no tienen una existencia física pero q
 - Valor de marca
 
 **Información digital:**
+
 - Bases de datos de clientes
 - Información financiera
 - Planes estratégicos
@@ -104,12 +113,14 @@ Los activos intangibles son aquellos que no tienen una existencia física pero q
 - Certificados digitales
 
 **Relaciones:**
+
 - Redes de contactos
 - Relaciones con proveedores
 - Acuerdos de confidencialidad
 - Alianzas estratégicas
 
 **Riesgos asociados a activos intangibles:**
+
 - Fuga de información
 - Pérdida de empleados clave
 - Daño reputacional
@@ -122,6 +133,7 @@ Los activos intangibles son aquellos que no tienen una existencia física pero q
 La seguridad de la información se basa en tres principios fundamentales conocidos como la Tríada CID (Confidencialidad, Integridad y Disponibilidad):
 
 #### **CONFIDENCIALIDAD**
+
 - Garantizar que la información solo es accesible para quienes están autorizados
 - Prevenir la divulgación no autorizada de información
 - Implementar controles de acceso
@@ -129,6 +141,7 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 - Ejemplo: Solo el departamento de RRHH puede acceder a los expedientes de empleados
 
 #### **INTEGRIDAD**
+
 - Mantener la exactitud y completitud de la información
 - Prevenir modificaciones no autorizadas
 - Detectar alteraciones accidentales o maliciosas
@@ -136,6 +149,7 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 - Ejemplo: Un registro financiero no debe ser modificado sin autorización y seguimiento
 
 #### **DISPONIBILIDAD**
+
 - Garantizar que la información y los sistemas están accesibles cuando se necesitan
 - Prevenir interrupciones del servicio
 - Implementar redundancia y backups
@@ -143,6 +157,7 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 - Ejemplo: Un sistema de ventas debe estar operativo 24/7
 
 **Relación entre los tres principios:**
+
 - Los tres son igualmente importantes
 - Deben equilibrarse según las necesidades del negocio
 - Un fallo en cualquiera de ellos compromete la seguridad
@@ -151,6 +166,7 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 ### 1.5. Valoración de activos de información
 
 **¿Por qué es importante valorar los activos?**
+
 - Permite priorizar la protección
 - Ayuda a asignar recursos de seguridad
 - Facilita la toma de decisiones
@@ -158,6 +174,7 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 - Permite calcular el impacto de una brecha
 
 **Métodos de valoración:**
+
 - **Costo de reemplazo**: ¿Cuánto costaría recrear el activo?
 - **Valor de mercado**: ¿Cuánto vale en el mercado?
 - **Impacto en el negocio**: ¿Qué pasa si se pierde o compromete?
@@ -167,12 +184,14 @@ La seguridad de la información se basa en tres principios fundamentales conocid
 ### 1.6. Gestión de activos de información
 
 **Inventario de activos:**
+
 - Mantener un registro actualizado de todos los activos
 - Clasificar por tipo, valor y criticidad
 - Asignar responsables para cada activo
 - Actualizar regularmente el inventario
 
 **Ciclo de vida del activo:**
+
 1. **Adquisición**: Compra o creación del activo
 2. **Registro**: Inclusión en el inventario
 3. **Clasificación**: Determinar nivel de seguridad
@@ -196,12 +215,14 @@ La privacidad de la información se refiere al derecho de las personas a control
 El **Reglamento (UE) 2016/679**, conocido como RGPD o GDPR (por sus siglas en inglés), es el reglamento europeo que establece las normas relativas a la protección de datos personales. Entró en vigor el 25 de mayo de 2018 y es de aplicación directa en todos los Estados miembros de la Unión Europea.
 
 **Objetivos del RGPD:**
+
 - Proteger los derechos fundamentales de las personas en relación con sus datos personales
 - Armonizar las legislaciones de protección de datos en la UE
 - Adaptar la protección de datos a la era digital
 - Fortalecer los derechos de los ciudadanos
 
 **Ámbito de aplicación:**
+
 - Se aplica a todas las organizaciones que procesan datos personales de ciudadanos de la UE
 - No importa dónde esté ubicada la organización (dentro o fuera de la UE)
 - Incluye tanto responsables del tratamiento como encargados del tratamiento
@@ -342,6 +363,7 @@ El RGPD establece un régimen de sanciones severo:
 La **Ley Orgánica 3/2018**, conocida como LOPDGDD, es la ley española que adapta el ordenamiento jurídico español al RGPD y añade disposiciones específicas para España.
 
 **Características de la LOPDGDD:**
+
 - Complementa el RGPD en el ámbito español
 - Establece normas específicas para ciertos sectores
 - Añade garantías adicionales para los derechos digitales
@@ -378,6 +400,7 @@ La **Ley Orgánica 3/2018**, conocida como LOPDGDD, es la ley española que adap
 ### 2.3. Principios clave de la privacidad
 
 #### **Consentimiento Explícito**
+
 - Debe ser una manifestación de voluntad libre, específica, informada e inequívoca
 - No se acepta el consentimiento por silencio o inacción
 - Debe ser tan fácil retirar el consentimiento como darlo
@@ -385,24 +408,28 @@ La **Ley Orgánica 3/2018**, conocida como LOPDGDD, es la ley española que adap
 - El consentimiento debe ser específico para cada finalidad
 
 #### **Derechos del Interesado**
+
 - Las organizaciones deben facilitar el ejercicio de estos derechos
 - Respuesta en un plazo máximo de un mes (ampliable a tres en casos complejos)
 - La respuesta debe ser gratuita (salvo solicitudes manifiestamente infundadas o excesivas)
 - Los derechos deben ejercerse de forma clara y accesible
 
 #### **Notificación de Brechas**
+
 - Obligación de notificar brechas de seguridad a la autoridad de control
 - Plazo de 72 horas desde que se tuvo conocimiento de la brecha
 - Si la brecha supone un alto riesgo, también deben notificarse a los afectados
 - Documentar todas las brechas, incluso las que no requieren notificación
 
 #### **Protección desde el Diseño (Privacy by Design)**
+
 - Integrar la protección de datos desde la concepción de sistemas y procesos
 - Considerar la privacidad en cada etapa del desarrollo
 - Minimizar la recopilación de datos
 - Implementar medidas de privacidad por defecto
 
 #### **Delegado de Protección de Datos (DPO/DPD)**
+
 - Figura responsable de supervisar el cumplimiento del RGPD
 - Obligatorio en ciertos casos:
   - Administraciones públicas
@@ -418,6 +445,7 @@ La **Ley Orgánica 3/2018**, conocida como LOPDGDD, es la ley española que adap
 Cada país de la UE puede establecer normas específicas en ciertos ámbitos:
 
 **España:**
+
 - LOPDGDD como ley de adaptación
 - AEPD como autoridad de control
 - Edad de consentimiento: 14 años
@@ -428,6 +456,7 @@ Cada país de la UE puede establecer normas específicas en ciertos ámbitos:
   - Administraciones públicas
 
 **Otros ejemplos:**
+
 - Alemania: BDSG (Bundesdatenschutzgesetz)
 - Francia: Loi Informatique et Libertés
 - Italia: Codice Privacy
@@ -477,6 +506,7 @@ Cada país de la UE puede establecer normas específicas en ciertos ámbitos:
 ### 3.1. Importancia de la clasificación
 
 La clasificación de la información es un proceso fundamental para:
+
 - Proteger adecuadamente los datos según su sensibilidad
 - Optimizar los recursos de seguridad
 - Cumplir con obligaciones legales y contractuales
@@ -491,6 +521,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 **Objetivo**: Reconocer todos los activos de información dentro de la organización
 
 **Actividades:**
+
 - Realizar un inventario completo de activos de información
 - Identificar dónde se almacenan los datos
 - Determinar quién es el propietario de cada activo
@@ -498,6 +529,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - Considerar tanto información digital como física
 
 **Preguntas clave:**
+
 - ¿Qué información tenemos?
 - ¿Dónde está almacenada?
 - ¿Quién la usa?
@@ -507,6 +539,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 **Objetivo**: Establecer criterios para evaluar la información basada en sensibilidad y valor
 
 **Criterios comunes:**
+
 - **Sensibilidad**: ¿Qué daño causaría si se divulga?
 - **Valor**: ¿Qué valor tiene para la organización?
 - **Importancia crítica**: ¿Qué tan esencial es para las operaciones?
@@ -514,6 +547,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - **Confidencialidad contractual**: ¿Hay acuerdos de confidencialidad?
 
 **Factores a considerar:**
+
 - Impacto en la reputación
 - Impacto financiero
 - Impacto operativo
@@ -560,15 +594,18 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 **Medidas según nivel:**
 
 **Pública:**
+
 - Sin restricciones de acceso
 - Protección básica contra modificación no autorizada
 
 **Interna:**
+
 - Acceso para empleados autorizados
 - No compartir externamente sin autorización
 - Etiquetado como "Uso Interno"
 
 **Confidencial:**
+
 - Acceso basado en necesidad de conocer
 - Cifrado en tránsito y en reposo
 - Registro de accesos
@@ -576,6 +613,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - Etiquetado como "Confidencial"
 
 **Secreta:**
+
 - Acceso estrictamente limitado y controlado
 - Cifrado fuerte
 - Autenticación multifactor
@@ -586,6 +624,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 **Objetivo**: Educar a los empleados sobre la importancia de la clasificación de la información
 
 **Actividades:**
+
 - Formación inicial sobre clasificación
 - Guías y procedimientos claros
 - Ejemplos prácticos
@@ -593,6 +632,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - Concienciación sobre riesgos
 
 **Contenido de la formación:**
+
 - Qué es la clasificación de la información
 - Niveles de clasificación y sus significados
 - Cómo manejar cada nivel
@@ -604,6 +644,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 **Objetivo**: Revisar y actualizar regularmente los procesos de clasificación
 
 **Actividades:**
+
 - Auditorías periódicas de clasificación
 - Revisión de cambios en requisitos legales
 - Actualización de políticas
@@ -611,6 +652,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - Mejora continua del proceso
 
 **Frecuencia recomendada:**
+
 - Revisión anual de políticas de clasificación
 - Revisión semestral de activos críticos
 - Revisión continua de accesos
@@ -619,18 +661,21 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 ### 3.3. Etiquetado de la información
 
 **Importancia del etiquetado:**
+
 - Identifica visualmente el nivel de clasificación
 - Recuerda a los usuarios cómo manejar la información
 - Facilita la identificación de información sensible
 - Ayuda a prevenir divulgaciones accidentales
 
 **Tipos de etiquetas:**
+
 - **Etiquetas visuales**: Marcas en documentos (encabezados, pies de página)
 - **Metadatos**: Información de clasificación en archivos digitales
 - **Marcas de agua**: Para documentos confidenciales
 - **Etiquetas físicas**: En documentos impresos y medios de almacenamiento
 
 **Ejemplos de etiquetas:**
+
 - "PÚBLICO"
 - "USO INTERNO"
 - "CONFIDENCIAL"
@@ -641,6 +686,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 ### 3.4. Herramientas y tecnologías
 
 **Soluciones de clasificación:**
+
 - Microsoft Information Protection (MIP)
 - Symantec Data Loss Prevention (DLP)
 - McAfee Total Protection for Data Loss Prevention
@@ -648,6 +694,7 @@ La clasificación de la información sigue un proceso estructurado de seis pasos
 - Digital Guardian
 
 **Funcionalidades comunes:**
+
 - Clasificación automática basada en contenido
 - Etiquetado visual
 - Aplicación de políticas de protección
@@ -675,6 +722,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 4.2. Conceptos fundamentales
 
 **Terminología básica:**
+
 - **Texto plano (plaintext)**: Información original legible
 - **Texto cifrado (ciphertext)**: Información cifrada no legible
 - **Algoritmo de cifrado**: Conjunto de reglas matemáticas para cifrar y descifrar
@@ -683,6 +731,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 - **Descifrado (decryption)**: Proceso de convertir texto cifrado en texto plano
 
 **Principios del cifrado:**
+
 - **Confidencialidad**: Solo los autorizados pueden leer la información
 - **Integridad**: Detectar si la información ha sido modificada
 - **Autenticación**: Verificar la identidad de las partes
@@ -693,6 +742,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 #### **CIFRADO SIMÉTRICO**
 
 **Características:**
+
 - Utiliza la misma clave para cifrar y descifrar
 - Más rápido que el cifrado asimétrico
 - Ideal para grandes volúmenes de datos
@@ -722,11 +772,13 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
    - Claves variables
 
 **Ventajas:**
+
 - Alta velocidad de procesamiento
 - Eficiente para grandes volúmenes
 - Ampliamente soportado
 
 **Desventajas:**
+
 - Distribución segura de claves
 - Necesidad de una clave por cada par de comunicantes
 - Escalabilidad limitada
@@ -734,6 +786,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 #### **CIFRADO ASIMÉTRICO**
 
 **Características:**
+
 - Utiliza un par de claves: pública y privada
 - La clave pública cifra, la privada descifra
 - Más seguro para intercambio de claves
@@ -763,12 +816,14 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
    - Usado en sistemas de archivo cifrado
 
 **Ventajas:**
+
 - No requiere distribución segura de claves
 - Permite firmas digitales
 - Mejor escalabilidad
 - Ideal para comunicaciones iniciales
 
 **Desventajas:**
+
 - Mucho más lento que el simétrico
 - Requiere más recursos computacionales
 - No eficiente para grandes volúmenes
@@ -776,12 +831,14 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 #### **CIFRADO HÍBRIDO**
 
 **Características:**
+
 - Combina cifrado simétrico y asimétrico
 - Usa asimétrico para intercambiar la clave simétrica
 - Usa simétrico para cifrar los datos
 - Aprovecha las ventajas de ambos
 
 **Funcionamiento:**
+
 1. Se genera una clave simétrica temporal (clave de sesión)
 2. Se cifra la clave simétrica con la clave pública del destinatario
 3. Se cifran los datos con la clave simétrica
@@ -790,6 +847,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 6. Se descifran los datos con la clave simétrica
 
 **Ejemplos de uso:**
+
 - SSL/TLS (HTTPS)
 - PGP (Pretty Good Privacy)
 - GPG (GNU Privacy Guard)
@@ -798,6 +856,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 4.4. Aplicaciones del cifrado
 
 **Cifrado en reposo:**
+
 - Protección de datos almacenados
 - Discos duros cifrados (BitLocker, FileVault)
 - Bases de datos cifradas
@@ -805,6 +864,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 - Dispositivos móviles
 
 **Cifrado en tránsito:**
+
 - Protección de datos en comunicación
 - HTTPS para navegación web
 - VPN para redes privadas virtuales
@@ -812,12 +872,14 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 - Mensajería segura (Signal, WhatsApp)
 
 **Firmas digitales:**
+
 - Verificación de autenticidad
 - Garantía de integridad
 - No repudio
 - Certificados digitales
 
 **Certificados digitales:**
+
 - Documentos electrónicos que acreditan la identidad
 - Emitidos por autoridades de certificación (CA)
 - Contienen clave pública e identidad
@@ -826,6 +888,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 4.5. Gestión de claves
 
 **Importancia de la gestión de claves:**
+
 - Las claves son el punto más crítico del cifrado
 - Una clave comprometida = cifrado comprometido
 - Necesidad de políticas y procedimientos claros
@@ -864,6 +927,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
    - Documentar la destrucción
 
 **Mejores prácticas:**
+
 - No hardcoded keys en código
 - Usar gestión centralizada de claves
 - Rotación automática cuando sea posible
@@ -873,12 +937,14 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 4.6. Consideraciones legales y éticas
 
 **Regulaciones:**
+
 - Algunos países restringen el uso de cifrado fuerte
 - Obligaciones de entrega de claves en investigaciones
 - Excepciones para fuerzas de seguridad
 - Cumplimiento con normativas sectoriales
 
 **Consideraciones éticas:**
+
 - Balance entre privacidad y seguridad
 - Responsabilidad en el diseño de sistemas
 - Transparencia en algoritmos
@@ -887,18 +953,21 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 4.7. Tendencias futuras
 
 **Criptografía post-cuántica:**
+
 - Computadoras cuánticas podrían romper cifrado actual
 - Desarrollo de algoritmos resistentes a ataques cuánticos
 - NIST trabajando en estándares post-cuánticos
 - Preparación para la transición
 
 **Cifrado homomórfico:**
+
 - Permitir computación sobre datos cifrados
 - Sin necesidad de descifrar para procesar
 - Gran potencial para privacidad en la nube
 - Aún en desarrollo, computacionalmente costoso
 
 **Zero-knowledge proofs:**
+
 - Demostrar conocimiento sin revelar la información
 - Aplicaciones en autenticación y privacidad
 - Criptomonedas y blockchain
@@ -910,6 +979,7 @@ El cifrado (o encriptación) es el proceso de convertir información legible (te
 ### 5.1. Importancia de las copias de seguridad
 
 Las copias de seguridad (backups) son una medida fundamental para:
+
 - Proteger contra pérdida de datos
 - Recuperarse ante fallos de hardware
 - Restaurar después de ataques (ransomware)
@@ -917,6 +987,7 @@ Las copias de seguridad (backups) son una medida fundamental para:
 - Garantizar la continuidad del negocio
 
 **Consecuencias de no tener backups:**
+
 - Pérdida permanente de datos críticos
 - Interrupción del negocio
 - Pérdidas económicas
@@ -951,6 +1022,7 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
    - Impacto en el negocio
 
 **Datos que NO necesitan backup:**
+
 - Sistemas operativos (se pueden reinstalar)
 - Aplicaciones (se pueden reinstalar)
 - Archivos temporales
@@ -961,84 +1033,100 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 
 #### **COPIA COMPLETA (Full Backup)**
 **Características:**
+
 - Copia todos los datos seleccionados
 - Independiente de backups anteriores
 - Restauración más simple y rápida
 
 **Ventajas:**
+
 - Restauración sencilla (solo necesita el último backup completo)
 - Todos los datos en un solo conjunto
 - Menos dependiente de backups anteriores
 
 **Desventajas:**
+
 - Consume más espacio
 - Tarda más en realizar
 - Mayor uso de recursos
 
 **Cuándo usar:**
+
 - Backup inicial
 - Periódicamente (semanal o mensual)
 - Cuando el espacio no es limitante
 
 #### **COPIA INCREMENTAL**
 **Características:**
+
 - Solo copia datos cambiados desde el último backup (completo o incremental)
 - Más rápida y usa menos espacio
 - Marca los datos como respaldados
 
 **Ventajas:**
+
 - Más rápida que la copia completa
 - Menor uso de espacio
 - Ideal para backups frecuentes
 
 **Desventajas:**
+
 - Restauración más compleja (necesita todos los incrementales)
 - Si un incremental falla, se pierde la cadena
 - Más puntos de fallo potenciales
 
 **Cuándo usar:**
+
 - Backups diarios o más frecuentes
 - Cuando el tiempo de backup es crítico
 - Cuando el espacio es limitado
 
 #### **COPIA DIFERENCIAL**
 **Características:**
+
 - Copia datos cambiados desde el último backup COMPLETO
 - No marca los datos como respaldados
 - Balance entre completa e incremental
 
 **Ventajas:**
+
 - Restauración más simple que incremental (solo necesita último completo + último diferencial)
 - Menos espacio que la completa
 - Restauración más rápida que incremental
 
 **Desventajas:**
+
 - Más espacio que incremental
 - El tamaño crece con el tiempo
 - Más lento que incremental
 
 **Cuándo usar:**
+
 - Cuando se quiere balance entre espacio y tiempo de restauración
 - Backups diarios con restauración semanal
 
 #### **COPIA CONTINUA (Continuous Data Protection)**
 **Características:**
+
 - Copia datos en tiempo real o casi real
 - Monitoreo constante de cambios
 - Restauración a punto específico en el tiempo
 - También conocido como "backup en tiempo real"
 
 **Ventajas:**
+
 - Pérdida mínima de datos (RPO cercano a cero)
 - Restauración granular
 - Protección continua
 
 **Desventajas:**
+
 - Requiere más recursos
 - Más complejo de implementar
 - Mayor costo
 
 **Cuándo usar:**
+
 - Sistemas críticos con alta disponibilidad
 - Bases de datos transaccionales
 - Entornos donde la pérdida de datos es inaceptable
@@ -1047,34 +1135,40 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 
 #### **DISCO**
 **Características:**
+
 - Discos duros internos o externos
 - SSDs para mayor velocidad
 - NAS (Network Attached Storage)
 - SAN (Storage Area Network)
 
 **Ventajas:**
+
 - Acceso rápido
 - Restauración rápida
 - Reutilizable
 - Buen equilibrio costo/rendimiento
 
 **Desventajas:**
+
 - Vida útil limitada
 - Susceptible a fallos mecánicos (HDD)
 - Costo por GB más alto que cinta
 
 **Casos de uso:**
+
 - Backups frecuentes
 - Restauraciones rápidas
 - Datos de acceso regular
 
 #### **CINTA**
 **Características:**
+
 - Cintas magnéticas (LTO - Linear Tape-Open)
 - Tecnología madura y probada
 - Almacenamiento de largo plazo
 
 **Ventajas:**
+
 - Muy bajo costo por GB
 - Larga vida útil (30+ años)
 - Gran capacidad
@@ -1082,12 +1176,14 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 - Portable
 
 **Desventajas:**
+
 - Acceso lento (secuencial)
 - Restauración lenta
 - Requiere hardware específico
 - No ideal para acceso frecuente
 
 **Casos de uso:**
+
 - Archivado de largo plazo
 - Backups históricos
 - Cumplimiento regulatorio
@@ -1095,12 +1191,14 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 
 #### **NUBE**
 **Características:**
+
 - Servicios de backup en la nube
 - Proveedores como AWS, Azure, Google Cloud
 - Soluciones SaaS especializadas
 - Almacenamiento remoto gestionado
 
 **Ventajas:**
+
 - Escalabilidad ilimitada
 - No requiere infraestructura local
 - Accesible desde cualquier lugar
@@ -1108,12 +1206,14 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 - Redundancia geográfica
 
 **Desventajas:**
+
 - Costo recurrente
 - Dependencia del proveedor
 - Velocidad limitada por ancho de banda
 - Consideraciones de seguridad y privacidad
 
 **Casos de uso:**
+
 - Backups remotos
 - Disaster recovery
 - Complemento a backups locales
@@ -1121,23 +1221,27 @@ No todos los datos tienen la misma importancia. La selección debe basarse en:
 
 #### **HÍBRIDO**
 **Características:**
+
 - Combinación de múltiples medios
 - Local + nube
 - Disco + cinta
 - Múltiples ubicaciones
 
 **Ventajas:**
+
 - Balance óptimo de costos y rendimiento
 - Redundancia adicional
 - Flexibilidad
 - Protección contra múltiples escenarios
 
 **Desventajas:**
+
 - Mayor complejidad
 - Requiere gestión de múltiples sistemas
 - Costo potencialmente mayor
 
 **Casos de uso:**
+
 - Organizaciones medianas y grandes
 - Datos críticos con requisitos estrictos
 - Cumplimiento de múltiples normativas
@@ -1152,15 +1256,18 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 - **1**: Al menos 1 copia en ubicación diferente (offsite)
 
 **Ejemplo de implementación:**
+
 - Original: Servidor de producción
 - Backup 1: Disco duro local (NAS)
 - Backup 2: Servicio en la nube (diferente ubicación geográfica)
 
 **Variantes modernas:**
+
 - **3-2-1-1-0**: 3 copias, 2 medios, 1 offsite, 1 copia inmutable/air-gapped, 0 errores
 - **3-2-1-1**: Incluye una copia offline o inmutable para protección contra ransomware
 
 **Importancia:**
+
 - Protección contra múltiples escenarios de fallo
 - Redundancia geográfica
 - Diversidad de medios
@@ -1190,21 +1297,25 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 **Estrategias comunes:**
 
 **Para datos críticos:**
+
 - Backup continuo o cada pocas horas
 - Replicación en tiempo real
 - RPO cercano a cero
 
 **Para datos importantes:**
+
 - Backup diario incremental
 - Backup completo semanal
 - RPO de 24 horas
 
 **Para datos normales:**
+
 - Backup semanal
 - Backup completo mensual
 - RPO de 7 días
 
 **Para datos de archivo:**
+
 - Backup mensual o trimestral
 - Archivado a largo plazo
 - RPO flexible
@@ -1212,6 +1323,7 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 ### 5.7. Pruebas de restauración
 
 **Importancia:**
+
 - Un backup no probado no es un backup
 - Verificar que los datos son recuperables
 - Identificar problemas antes de una emergencia
@@ -1235,6 +1347,7 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
    - Validar procesos
 
 **Frecuencia recomendada:**
+
 - Pruebas trimestrales como mínimo
 - Después de cambios significativos
 - Antes de migraciones importantes
@@ -1243,12 +1356,14 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 ### 5.8. Automatización y monitorización
 
 **Automatización:**
+
 - Programar backups automáticos
 - Eliminar dependencia de intervención manual
 - Garantizar consistencia
 - Reducir errores humanos
 
 **Monitorización:**
+
 - Verificar éxito de cada backup
 - Alertas ante fallos
 - Logs detallados
@@ -1256,6 +1371,7 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 - Validación de integridad
 
 **Herramientas comunes:**
+
 - Veeam Backup & Replication
 - Veritas Backup Exec
 - Acronis Cyber Protect
@@ -1271,6 +1387,7 @@ La regla 3-2-1 es una estrategia recomendada para copias de seguridad:
 El borrado seguro de la información es el proceso de eliminar datos de forma que no puedan ser recuperados. No basta con eliminar archivos o formatear discos; se necesitan métodos específicos para garantizar que la información no pueda ser accesible por personas no autorizadas.
 
 **¿Por qué es importante?**
+
 - Protección de información sensible
 - Cumplimiento de normativas (RGPD - derecho al olvido)
 - Prevención de fugas de datos
@@ -1280,12 +1397,14 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 ### 6.2. Diferencia entre eliminar y borrar de forma segura
 
 **Eliminación convencional:**
+
 - Borrado de archivos: Solo elimina la referencia, no los datos
 - Formateo rápido: No sobrescribe datos
 - Los datos siguen siendo recuperables con software especializado
 - Riesgo alto de recuperación no autorizada
 
 **Borrado seguro:**
+
 - Sobrescritura de datos múltiples veces
 - Destrucción física del medio
 - Cifrado y destrucción de claves
@@ -1297,6 +1416,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 #### **PROCEDIMIENTOS INTERNOS**
 
 **Políticas y procedimientos:**
+
 - Establecer políticas claras de borrado seguro
 - Definir responsabilidades
 - Documentar procesos
@@ -1304,6 +1424,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 - Crear flujos de trabajo aprobados
 
 **Componentes clave:**
+
 1. **Clasificación de datos**: Determinar qué requiere borrado seguro
 2. **Autorización**: Aprobar el borrado antes de ejecutar
 3. **Ejecución**: Realizar el borrado según procedimientos
@@ -1311,6 +1432,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 5. **Documentación**: Registrar el proceso realizado
 
 **Roles y responsabilidades:**
+
 - Propietario del dato: Autoriza el borrado
 - Responsable de TI: Ejecuta el borrado
 - Responsable de seguridad: Verifica y audita
@@ -1319,6 +1441,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 #### **CONCIENCIACIÓN DE EMPLEADOS**
 
 **Formación necesaria:**
+
 - Importancia del borrado seguro
 - Riesgos de no hacerlo correctamente
 - Procedimientos a seguir
@@ -1326,6 +1449,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 - Consecuencias del incumplimiento
 
 **Temas a cubrir:**
+
 - Qué datos requieren borrado seguro
 - Cuándo se debe borrar de forma segura
 - Cómo usar las herramientas de borrado
@@ -1333,6 +1457,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 - Cómo documentar el proceso
 
 **Cultura organizacional:**
+
 - Fomentar la responsabilidad individual
 - Incluir en programas de onboarding
 - Actualizaciones periódicas
@@ -1342,24 +1467,28 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 #### **CIFRADO DE DATOS**
 
 **Enfoque:**
+
 - Cifrar datos desde el inicio
 - Cuando se necesite borrar, destruir las claves
 - Sin clave, los datos son inaccesibles
 - Método eficiente para grandes volúmenes
 
 **Ventajas:**
+
 - Rápido (solo destruir claves)
 - Efectivo para grandes volúmenes
 - No requiere sobrescritura
 - Útil cuando el medio se reutiliza
 
 **Consideraciones:**
+
 - Debe implementarse desde el inicio
 - Las claves deben gestionarse adecuadamente
 - Usar algoritmos robustos (AES-256)
 - Documentar el proceso
 
 **Crypto-shredding:**
+
 - Destrucción de claves criptográficas
 - Hace los datos inaccesibles permanentemente
 - Especialmente útil en la nube
@@ -1431,12 +1560,14 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 ### 6.4. Auditorías periódicas
 
 **Objetivo:**
+
 - Verificar cumplimiento de políticas
 - Identificar áreas de mejora
 - Detectar posibles fallos
 - Documentar para auditorías externas
 
 **Actividades:**
+
 - Revisión de procedimientos
 - Verificación de ejecuciones
 - Comprobación de certificados
@@ -1444,6 +1575,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 - Reporting a dirección
 
 **Frecuencia:**
+
 - Auditorías internas: trimestrales o semestrales
 - Auditorías externas: anuales
 - Revisiones ad-hoc: tras incidentes
@@ -1451,12 +1583,14 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 ### 6.5. Inventario actualizado
 
 **Importancia:**
+
 - Saber qué activos existen
 - Facilitar la gestión del borrado
 - Cumplimiento normativo
 - Trazabilidad completa
 
 **Información a mantener:**
+
 - Descripción del activo
 - Propietario/responsable
 - Clasificación de datos
@@ -1467,6 +1601,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 - Historial de borrados
 
 **Herramientas:**
+
 - Sistemas de gestión de activos (ITAM)
 - Bases de datos de inventario
 - Hojas de cálculo (para organizaciones pequeñas)
@@ -1475,12 +1610,14 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 ### 6.6. Procedimientos en la nube
 
 **Consideraciones especiales:**
+
 - No se tiene control físico del medio
 - Depende del proveedor de servicios
 - Necesidad de seguir procedimientos del proveedor
 - Verificar certificaciones del proveedor
 
 **Pasos a seguir:**
+
 1. Revisar contrato y políticas del proveedor
 2. Identificar todos los datos a borrar
 3. Seguir procedimientos del proveedor
@@ -1489,6 +1626,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 6. Documentar el proceso
 
 **Proveedores comunes:**
+
 - AWS: EC2 Secure Erase, S3 Delete
 - Azure: Disk wipe, Storage delete
 - Google Cloud: Disk encryption + deletion
@@ -1496,6 +1634,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 ### 6.7. Servicios de destrucción física
 
 **Cuándo usar:**
+
 - Fin de vida del hardware
 - Medios dañados
 - Máxima seguridad requerida
@@ -1528,12 +1667,14 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
    - Para discos duros
 
 **Empresas especializadas:**
+
 - Deben estar certificadas
 - Proporcionar certificados de destrucción
 - Cumplir con normativas
 - Ofrecer trazabilidad completa
 
 **Certificaciones a buscar:**
+
 - NAID (National Association for Information Destruction)
 - ISO 27001
 - DIN 66399
@@ -1568,6 +1709,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
    - Múltiples métodos
 
 **RGPD y borrado:**
+
 - Derecho al olvido (Artículo 17)
 - Obligación de borrar datos personales
 - Plazos razonables
@@ -1595,6 +1737,7 @@ El borrado seguro de la información es el proceso de eliminar datos de forma qu
 El phishing es una técnica de ingeniería social que utiliza la manipulación psicológica para engañar a las víctimas y obtener información sensible (credenciales, datos financieros, etc.) o hacer que realicen acciones que comprometen su seguridad.
 
 **Características:**
+
 - No explota vulnerabilidades técnicas
 - Explota la psicología humana (confianza, miedo, urgencia)
 - Se adapta constantemente
@@ -1602,6 +1745,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Cada vez más sofisticado
 
 **Estadísticas:**
+
 - Más del 80% de los incidentes de seguridad involucran phishing
 - Costo promedio por incidente: miles de euros
 - Aumento exponencial en los últimos años
@@ -1611,12 +1755,14 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **PHISHING POR CORREO ELECTRÓNICO**
 **Características:**
+
 - Método más común y tradicional
 - Correos electrónicos que imitan entidades legítimas
 - Solicitan información sensible o redirigen a sitios falsos
 - Gran volumen de envíos
 
 **Tácticas comunes:**
+
 - Suplantar bancos, servicios online, redes sociales
 - Crear sentido de urgencia ("su cuenta será bloqueada")
 - Incluir enlaces a sitios falsos
@@ -1624,12 +1770,14 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Adjuntar archivos maliciosos
 
 **Ejemplos:**
+
 - "Su cuenta ha sido comprometida, verifique sus datos"
 - "Ha recibido un pago, confirme sus datos bancarios"
 - "Actualice su información de seguridad"
 - "Factura pendiente de pago"
 
 **Indicadores de alerta:**
+
 - Remitente sospechoso (dirección similar pero no idéntica)
 - Errores ortográficos o gramaticales
 - Enlaces que no coinciden con el texto mostrado
@@ -1638,6 +1786,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **SPEAR PHISHING**
 **Características:**
+
 - Phishing dirigido a individuos específicos
 - Personalizado con información de la víctima
 - Investigación previa del objetivo
@@ -1645,6 +1794,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Más difícil de detectar
 
 **Tácticas:**
+
 - Investigación en redes sociales
 - Uso de información real (nombre, empresa, colegas)
 - Personalización del mensaje
@@ -1652,6 +1802,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Contexto relevante para la víctima
 
 **Objetivos típicos:**
+
 - Ejecutivos y personal con acceso a información sensible
 - Empleados de departamentos financieros
 - Personal de TI con privilegios administrativos
@@ -1671,6 +1822,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **WHALING**
 **Características:**
+
 - Dirigido a "ballenas" (ejecutivos de alto nivel)
 - CEOs, CFOs, CIOs, otros altos directivos
 - Extremadamente sofisticado
@@ -1678,6 +1830,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Potencial de grandes pérdidas
 
 **Tácticas:**
+
 - Suplantación de otros ejecutivos o socios
 - Solicitudes de transferencias urgentes
 - Información confidencial falsa
@@ -1688,6 +1841,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 "Soy el CEO. Necesito que realices una transferencia urgente y confidencial para una adquisición. No se lo comentes a nadie. Aquí están los detalles..."
 
 **Consecuencias:**
+
 - Pérdidas financieras significativas
 - Compromiso de información estratégica
 - Daño reputacional
@@ -1695,6 +1849,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **SMISHING**
 **Características:**
+
 - Phishing a través de mensajes SMS
 - "SMS phishing" o "smishing"
 - Enlaces maliciosos en mensajes de texto
@@ -1702,6 +1857,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Muy efectivo en móviles
 
 **Tácticas:**
+
 - Mensajes de entrega de paquetes
 - Alertas bancarias
 - Ofertas demasiado buenas para ser verdad
@@ -1709,11 +1865,13 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Enlaces a sitios de phishing
 
 **Ejemplos:**
+
 - "Tu paquete ha sido retenido. Confirma la dirección: [enlace]"
 - "Alerta: actividad sospechosa en tu cuenta. Verifica: [enlace]"
 - "Has ganado un premio. Reclama aquí: [enlace]"
 
 **Por qué es efectivo:**
+
 - Confianza en SMS vs correos
 - Dificultad para verificar enlaces en móviles
 - Urgencia percibida
@@ -1721,6 +1879,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **VISHING**
 **Características:**
+
 - Phishing por voz (voice phishing)
 - Llamadas telefónicas fraudulentas
 - Suplantación de entidades legítimas
@@ -1728,6 +1887,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Aumento con IA y deepfakes de voz
 
 **Tácticas:**
+
 - Suplantar bancos, soporte técnico, gobierno
 - Solicitar códigos de verificación
 - Pedir acceso remoto al ordenador
@@ -1738,6 +1898,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 "Soy del soporte técnico de su banco. Hemos detectado actividad sospechosa. Necesito que me proporcione el código que le hemos enviado por SMS para verificar su identidad."
 
 **Tecnologías emergentes:**
+
 - VoIP para enmascarar origen
 - IA para generar voces realistas
 - Spoofing de números de teléfono
@@ -1745,6 +1906,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 
 #### **PHISHING EN MOTORES DE BÚSQUEDA**
 **Características:**
+
 - Manipulación de resultados de búsqueda
 - Sitios falsos aparecen en primeros resultados
 - SEO malicioso
@@ -1752,6 +1914,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 - Encuentran sitios fraudulentos
 
 **Tácticas:**
+
 - Crear sitios con nombres similares a marcas legítimas
 - Optimizar para palabras clave populares
 - Comprar anuncios en buscadores
@@ -1762,6 +1925,7 @@ El phishing es una técnica de ingeniería social que utiliza la manipulación p
 Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que parece el sitio oficial.
 
 **Prevención:**
+
 - Verificar la URL cuidadosamente
 - Usar marcadores para sitios frecuentes
 - Buscar el candado HTTPS
@@ -1769,6 +1933,7 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 
 #### **PHISHING EN REDES SOCIALES**
 **Características:**
+
 - Explotación de plataformas sociales
 - Perfiles falsos que imitan personas o marcas
 - Mensajes directos maliciosos
@@ -1776,6 +1941,7 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 - Aprovecha la confianza en contactos
 
 **Tácticas:**
+
 - Perfiles falsos de amigos o colegas
 - Mensajes con enlaces maliciosos
 - Ofertas de trabajo falsas
@@ -1783,6 +1949,7 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 - Solicitudes de información personal
 
 **Plataformas comunes:**
+
 - LinkedIn (ofertas de trabajo falsas)
 - Facebook (perfiles falsos, mensajes)
 - Instagram (cuentas falsas, sorteos)
@@ -1790,12 +1957,14 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 - WhatsApp (mensajes de contactos comprometidos)
 
 **Ejemplos:**
+
 - "Hola, soy tu amigo Juan. Necesito ayuda urgente. ¿Puedes hacerme una transferencia?"
 - "¡Felicidades! Has ganado un iPhone. Haz clic aquí para reclamar"
 - "Oferta de trabajo exclusiva. Envíame tus datos personales"
 
 #### **ANGLER PHISHING**
 **Características:**
+
 - Phishing en servicio al cliente
 - Suplantación de soporte técnico
 - Respuesta a quejas o consultas públicas
@@ -1803,6 +1972,7 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 - Explotan la búsqueda de soluciones
 
 **Tácticas:**
+
 - Monitorear quejas en redes sociales
 - Responder ofreciendo ayuda
 - Solicitar información personal para "verificar"
@@ -1813,6 +1983,7 @@ Buscar "banco XYZ login" y encontrar un sitio falso en primera posición que par
 Usuario publica queja sobre un servicio. Atacante responde: "Lamentamos el problema. Por favor, envíanos un DM con tus datos de cuenta para verificar y solucionar."
 
 **Prevención:**
+
 - Solo contactar soporte por canales oficiales
 - Verificar la identidad del representante
 - No compartir información por DM
@@ -1862,6 +2033,7 @@ Usuario publica queja sobre un servicio. Atacante responde: "Lamentamos el probl
 **Señales de alerta generales:**
 
 **En correos electrónicos:**
+
 - Remitente con dirección sospechosa
 - Errores ortográficos o gramaticales
 - Saludos genéricos ("Estimado cliente")
@@ -1871,6 +2043,7 @@ Usuario publica queja sobre un servicio. Atacante responde: "Lamentamos el probl
 - Adjuntos inesperados
 
 **En sitios web:**
+
 - URL con errores tipográficos
 - HTTP en lugar de HTTPS
 - Certificados SSL sospechosos
@@ -1878,12 +2051,14 @@ Usuario publica queja sobre un servicio. Atacante responde: "Lamentamos el probl
 - Formularios que solicitan información excesiva
 
 **En mensajes de texto:**
+
 - Números desconocidos
 - Enlaces acortados o sospechosos
 - Solicitan información personal
 - Ofertas demasiado buenas
 
 **En llamadas telefónicas:**
+
 - Solicitan información sensible
 - Piden códigos de verificación
 - Presionan para actuar rápidamente
@@ -1900,6 +2075,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 ### 8.2. Formación del usuario
 
 **Importancia:**
+
 - El eslabón más débil en la seguridad
 - La tecnología no puede detectar todo
 - Los atacantes evolucionan constantemente
@@ -1932,6 +2108,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
    - Documentación del incidente
 
 **Frecuencia:**
+
 - Formación inicial obligatoria
 - Actualizaciones trimestrales
 - Simulacros regulares
@@ -1940,6 +2117,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 ### 8.3. Verificación de la identidad
 
 **Principios:**
+
 - Nunca confiar ciegamente en el remitente
 - Verificar por canales alternativos
 - Confirmar solicitudes inusuales
@@ -1948,18 +2126,21 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 **Procedimientos:**
 
 **Para correos electrónicos:**
+
 1. Verificar el remitente completo (no solo el nombre)
 2. Contactar al remitente por otro canal (teléfono, presencial)
 3. Confirmar la solicitud directamente
 4. No responder al correo sospechoso
 
 **Para llamadas telefónicas:**
+
 1. Colgar y llamar al número oficial
 2. No proporcionar información durante la llamada inicial
 3. Verificar la identidad del llamante
 4. No actuar bajo presión
 
 **Para solicitudes de transferencia:**
+
 1. Verificar por múltiples canales
 2. Confirmar con el solicitante directamente
 3. Seguir procedimientos de aprobación
@@ -1988,6 +2169,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
    - Soluciones: CrowdStrike, SentinelOne
 
 **Características clave:**
+
 - Actualización constante de signatures
 - Análisis heurístico y de comportamiento
 - Sandbox para análisis de archivos
@@ -2022,6 +2204,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
    - Usar herramientas de verificación
 
 **Herramientas útiles:**
+
 - Google Safe Browsing
 - VirusTotal
 - PhishTank
@@ -2030,6 +2213,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 ### 8.6. Autenticación de Dos Factores (2FA)
 
 **Importancia:**
+
 - Añade una capa adicional de seguridad
 - Protege incluso si las credenciales son robadas
 - Dificulta enormemente el acceso no autorizado
@@ -2071,6 +2255,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
    - Bueno balance seguridad/usabilidad
 
 **Implementación:**
+
 - Habilitar 2FA en todas las cuentas importantes
 - Preferir aplicaciones sobre SMS
 - Usar tokens físicos para cuentas críticas
@@ -2108,6 +2293,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 ### 8.8. Simulacros de phishing
 
 **Objetivos:**
+
 - Evaluar la efectividad de la formación
 - Identificar áreas de mejora
 - Crear conciencia práctica
@@ -2141,6 +2327,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
    - Ajuste de estrategia
 
 **Consideraciones éticas:**
+
 - No castigar, sino educar
 - Comunicar que son simulacros
 - Respetar la privacidad
@@ -2156,6 +2343,7 @@ La prevención del phishing requiere un enfoque multifacético que combine tecno
 Malware (software malicioso) es cualquier programa o código creado con la intención de causar daño, explotar vulnerabilidades o realizar acciones no autorizadas en un sistema informático.
 
 **Tipos principales:**
+
 - Virus
 - Gusanos
 - Troyanos
@@ -2164,6 +2352,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Ransomware
 
 **Vectores de infección comunes:**
+
 - Correos electrónicos con adjuntos maliciosos
 - Descargas de internet
 - Dispositivos USB infectados
@@ -2175,6 +2364,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **VIRUS**
 
 **Características:**
+
 - Se adhiere a archivos ejecutables
 - Requiere acción del usuario para propagarse
 - Se replica al ejecutar el archivo huésped
@@ -2182,6 +2372,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Necesita un programa anfitrión
 
 **Funcionamiento:**
+
 1. Infecta un archivo ejecutable
 2. Cuando se ejecuta el archivo, el virus se activa
 3. Se replica a otros archivos
@@ -2189,6 +2380,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 5. Se propaga cuando se comparten archivos infectados
 
 **Tipos de virus:**
+
 - **Virus de archivo**: Infectan ejecutables
 - **Virus de boot**: Infectan el sector de arranque
 - **Virus de macro**: Infectan documentos de Office
@@ -2196,6 +2388,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - **Virus residentes**: Permanecen en memoria
 
 **Síntomas de infección:**
+
 - Rendimiento lento del sistema
 - Archivos corruptos o desaparecidos
 - Comportamiento inesperado
@@ -2203,6 +2396,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Actividad de red inusual
 
 **Prevención:**
+
 - Antivirus actualizado
 - No ejecutar archivos sospechosos
 - Actualizar software
@@ -2212,6 +2406,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **GUSANO (WORM)**
 
 **Características:**
+
 - Se propaga automáticamente por redes
 - No necesita archivo huésped
 - Explota vulnerabilidades de software
@@ -2219,6 +2414,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Puede causar congestión de red
 
 **Funcionamiento:**
+
 1. Explota una vulnerabilidad en un sistema
 2. Se instala y ejecuta
 3. Escanea la red en busca de otros sistemas vulnerables
@@ -2234,11 +2430,13 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 | Red | No se propaga por red | Se propaga por red |
 
 **Ejemplos históricos:**
+
 - Morris Worm (1988): Primer gusano de internet
 - SQL Slammer (2003): Infectó 75,000 sistemas en 10 minutos
 - Conficker (2008): Infectó millones de sistemas
 
 **Prevención:**
+
 - Mantener software actualizado
 - Firewalls configurados correctamente
 - Segmentación de red
@@ -2248,6 +2446,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **TROYANO**
 
 **Características:**
+
 - Se disfraza de software legítimo
 - No se replica por sí mismo
 - Crea puertas traseras (backdoors)
@@ -2255,6 +2454,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Engaña al usuario para su instalación
 
 **Funcionamiento:**
+
 1. Se presenta como programa legítimo o útil
 2. El usuario lo descarga e instala voluntariamente
 3. Una vez ejecutado, realiza acciones maliciosas
@@ -2262,6 +2462,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 5. Roba información o instala otro malware
 
 **Tipos de troyanos:**
+
 - **Backdoor**: Permite acceso remoto
 - **Downloader**: Descarga e instala otro malware
 - **Spyware**: Roba información
@@ -2269,12 +2470,14 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - **Rootkit**: Oculta su presencia en el sistema
 
 **Ejemplos comunes:**
+
 - "Cracks" y keygens para software pirata
 - Herramientas "gratuitas" con funcionalidad oculta
 - Actualizaciones falsas
 - Juegos o aplicaciones con malware oculto
 
 **Prevención:**
+
 - Descargar solo de fuentes oficiales
 - Leer reseñas y verificar desarrolladores
 - Escaner con antivirus antes de ejecutar
@@ -2284,6 +2487,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **SPYWARE**
 
 **Características:**
+
 - Rastreadores de datos no autorizados
 - Monitorean actividades del usuario
 - Recopilan información personal
@@ -2317,6 +2521,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
    - Instalan extensiones no deseadas
 
 **Información que recopilan:**
+
 - Credenciales de acceso
 - Datos bancarios
 - Historial de navegación
@@ -2325,6 +2530,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Información personal
 
 **Detección:**
+
 - Rendimiento lento del sistema
 - Páginas de inicio cambiadas
 - Anuncios excesivos
@@ -2332,6 +2538,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Herramientas de seguridad que detectan spyware
 
 **Prevención:**
+
 - Antivirus/antimalware actualizado
 - Extensiones de navegador de confianza
 - Leer acuerdos de licencia
@@ -2341,6 +2548,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **ADWARE**
 
 **Características:**
+
 - Muestra anuncios intrusivos
 - Generalmente no malicioso
 - Genera ingresos para el desarrollador
@@ -2348,18 +2556,21 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - A veces incluido en software legítimo
 
 **Tipos:**
+
 - **Pop-ups**: Ventanas emergentes
 - **Banners**: Anuncios en páginas web
 - **Ad-supported software**: Software gratuito con anuncios
 - **Browser extensions**: Extensiones que muestran anuncios
 
 **Problemas:**
+
 - Experiencia de usuario degradada
 - Consumo de recursos
 - Posibles redirecciones a sitios maliciosos
 - Preocupaciones de privacidad
 
 **Prevención:**
+
 - Leer términos de instalación
 - Desmarcar software adicional
 - Usar bloqueadores de anuncios
@@ -2369,6 +2580,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 #### **RANSOMWARE**
 
 **Características:**
+
 - Cifra datos para pedir rescate
 - Extorsión financiera
 - Muy dañino y disruptivo
@@ -2376,6 +2588,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Objetivo principal: dinero
 
 **Funcionamiento:**
+
 1. Infecta el sistema (phishing, exploits, RDP)
 2. Cifra archivos del usuario
 3. Muestra mensaje de rescate
@@ -2383,6 +2596,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 5. Promete descifrar tras el pago (no siempre cumplen)
 
 **Tipos:**
+
 - **Crypto ransomware**: Cifra archivos
 - **Locker ransomware**: Bloquea el sistema
 - **Scareware**: Falso software que pide pago
@@ -2390,12 +2604,14 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - **RaaS (Ransomware as a Service)**: Modelo de negocio criminal
 
 **Ejemplos famosos:**
+
 - WannaCry (2017): Afectó a 200,000+ sistemas en 150 países
 - NotPetya (2017): Daños por $10 mil millones
 - Ryuk: Dirigido a organizaciones grandes
 - Colonial Pipeline (2021): Paralizó oleoducto en EE.UU.
 
 **¿Pagar o no pagar?**
+
 - **No pagar** (recomendado por autoridades):
   - No garantiza recuperación de datos
   - Financia actividades criminales
@@ -2409,6 +2625,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
   - Consultar con autoridades primero
 
 **Prevención:**
+
 - Backups regulares y probados (regla 3-2-1)
 - Actualización de software
 - Formación de usuarios
@@ -2417,6 +2634,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 - Plan de respuesta a incidentes
 
 **Respuesta ante ataque:**
+
 1. Aislar sistemas infectados
 2. Identificar la variante de ransomware
 3. Buscar herramientas de descifrado gratuitas
@@ -2504,6 +2722,7 @@ Malware (software malicioso) es cualquier programa o código creado con la inten
 Las contraseñas son la primera línea de defensa para proteger cuentas y sistemas. Una contraseña débil es como dejar la puerta de casa abierta.
 
 **Estadísticas alarmantes:**
+
 - Contraseñas débiles causan el 80% de brechas de datos
 - La contraseña más común es "123456"
 - El 65% de las personas reutilizan contraseñas
@@ -2538,6 +2757,7 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
    - Si una cuenta se compromete, las demás están seguras
 
 **Lo que NO se debe hacer:**
+
 - ❌ Usar nombres de familiares o mascotas
 - ❌ Usar fechas importantes (cumpleaños, aniversarios)
 - ❌ Usar palabras del diccionario
@@ -2552,17 +2772,20 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 #### **MÉTODO 1: FRASE DE CONTRASEÑA (Passphrase)**
 
 **Concepto:**
+
 - Usar una frase larga y fácil de recordar
 - Combinar palabras aleatorias
 - Añadir números y símbolos
 - Fácil de recordar, difícil de adivinar
 
 **Ejemplo:**
+
 - Frase: "Me gusta comer pizza los viernes por la noche"
 - Contraseña: "MgcPzlVxPN!" (primeras letras + símbolos)
 - O: "MeGust@Com3rPizz4L0sVi3rn3s!" (modificaciones)
 
 **Ventajas:**
+
 - Larga y segura
 - Fácil de recordar
 - Dificil de crackear
@@ -2570,15 +2793,18 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 #### **MÉTODO 2: PRIMERAS LETRAS**
 
 **Concepto:**
+
 - Tomar una frase, canción o cita
 - Usar las primeras letras de cada palabra
 - Añadir números y símbolos
 
 **Ejemplo:**
+
 - Canción: "En un lugar de la Mancha de cuyo nombre no quiero acordarme"
 - Contraseña: "EuldlMdcnnqa!" (con símbolos y números)
 
 **Ventajas:**
+
 - Personal y memorable
 - Fácil de teclear
 - Alta entropía
@@ -2586,20 +2812,24 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 #### **MÉTODO 3: PALABRAS ALEATORIAS**
 
 **Concepto:**
+
 - Combinar 4-5 palabras aleatorias
 - Separar con símbolos
 - Usar diccionario de palabras seguras
 
 **Ejemplo:**
+
 - Palabras: "caballo-batería-grapa-correcto"
 - Contraseña: "Caballo@Batería#Grapa$Correcto"
 
 **Ventajas:**
+
 - Muy segura (alta entropía)
 - Relativamente fácil de recordar
 - Recomendada por expertos
 
 **Herramientas recomendadas:**
+
 - Diceware (método de dados)
 - Generadores de contraseñas seguras
 - Bitwarden Password Generator
@@ -2607,15 +2837,18 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 #### **MÉTODO 4: SUSTITUCIONES**
 
 **Concepto:**
+
 - Tomar una palabra o frase
 - Sustituir letras por números/símbolos
 - Añadir variaciones
 
 **Ejemplo:**
+
 - Palabra: "seguridad"
 - Contraseña: "S3gur1d@d_2024!"
 
 **Advertencia:**
+
 - Las sustituciones comunes son conocidas por los atacantes
 - No confiar solo en esto
 - Combinar con otros métodos
@@ -2623,6 +2856,7 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 ### 10.4. Gestión de contraseñas
 
 **El problema:**
+
 - Necesitamos muchas contraseñas
 - Cada una debe ser única
 - Es imposible recordarlas todas
@@ -2631,6 +2865,7 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 **La solución: Gestores de contraseñas**
 
 **¿Qué son?**
+
 - Aplicaciones que almacenan contraseñas cifradas
 - Solo necesitas recordar una contraseña maestra
 - Generan contraseñas seguras automáticamente
@@ -2663,6 +2898,7 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
    - Para usuarios avanzados
 
 **Características a buscar:**
+
 - Cifrado fuerte (AES-256)
 - Generador de contraseñas
 - Autocompletar
@@ -2699,21 +2935,25 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 ### 10.5. Principios para contraseñas
 
 **1. ASÉPTICA**
+
 - No usar información personal
 - No incluir nombres, fechas, lugares significativos
 - Evitar referencias a la vida personal
 
 **2. DIFERENTE**
+
 - Cada servicio con su propia contraseña
 - No reutilizar nunca
 - Si una se compromete, las demás están seguras
 
 **3. INTRANSFERIBLE**
+
 - No compartir con nadie
 - Ni con colegas, amigos o familia
 - Cada persona con su propia cuenta
 
 **4. BUEN RECAUDO**
+
 - No dejarla escrita en lugares visibles
 - No guardarla en archivos de texto sin cifrar
 - Usar gestor de contraseñas
@@ -2728,6 +2968,7 @@ Las contraseñas son la primera línea de defensa para proteger cuentas y sistem
 La autenticación multifactor (MFA o 2FA) es un método de control de acceso que requiere múltiples factores de verificación para conceder acceso a una cuenta o sistema.
 
 **¿Por qué es necesaria?**
+
 - Las contraseñas pueden ser robadas
 - Las contraseñas pueden ser débiles
 - Las contraseñas pueden reutilizarse
@@ -2735,6 +2976,7 @@ La autenticación multifactor (MFA o 2FA) es un método de control de acceso que
 - Reduce drásticamente el riesgo de acceso no autorizado
 
 **Estadísticas:**
+
 - MFA previene el 99.9% de ataques de cuenta
 - Microsoft reporta que MFA bloquea más de 99.9% de ataques
 - Es una de las medidas de seguridad más efectivas
@@ -2747,11 +2989,13 @@ Existen cuatro categorías principales de factores de autenticación:
 #### **FACTOR 1: ALGO QUE CONOCES (Knowledge)**
 
 **Definición:**
+
 - Información que solo el usuario sabe
 - Factor más común y tradicional
 - Base de la autenticación clásica
 
 **Ejemplos:**
+
 - Contraseñas
 - PINs
 - Respuestas a preguntas de seguridad
@@ -2759,11 +3003,13 @@ Existen cuatro categorías principales de factores de autenticación:
 - Frases de contraseña
 
 **Ventajas:**
+
 - Familiar para todos los usuarios
 - Fácil de implementar
 - No requiere hardware adicional
 
 **Desventajas:**
+
 - Puede ser olvidado
 - Puede ser robado (phishing, keyloggers)
 - Puede ser adivinado
@@ -2773,10 +3019,12 @@ Existen cuatro categorías principales de factores de autenticación:
 #### **FACTOR 2: ALGO QUE TIENES (Possession)**
 
 **Definición:**
+
 - Objeto físico que solo el usuario posee
 - Algo que se puede tocar o llevar
 
 **Ejemplos:**
+
 - Teléfono móvil (para SMS o apps de autenticación)
 - Tokens hardware (YubiKey, Google Titan)
 - Tarjetas inteligentes
@@ -2784,11 +3032,13 @@ Existen cuatro categorías principales de factores de autenticación:
 - Certificados digitales en dispositivos
 
 **Ventajas:**
+
 - Más seguro que solo contraseña
 - Difícil de replicar
 - Requiere acceso físico
 
 **Desventajas:**
+
 - Puede perderse u olvidarse
 - Puede ser robado
 - Requiere hardware adicional
@@ -2797,10 +3047,12 @@ Existen cuatro categorías principales de factores de autenticación:
 #### **FACTOR 3: ALGO QUE ERES (Inherence)**
 
 **Definición:**
+
 - Características biométricas únicas del usuario
 - Aspectos físicos o de comportamiento
 
 **Ejemplos:**
+
 - Huella dactilar
 - Reconocimiento facial
 - Escaneo de iris o retina
@@ -2808,12 +3060,14 @@ Existen cuatro categorías principales de factores de autenticación:
 - Patrones de comportamiento (forma de teclear, caminar)
 
 **Ventajas:**
+
 - No se puede olvidar
 - Difícil de falsificar (aunque no imposible)
 - Cómodo para el usuario
 - Siempre disponible
 
 **Desventajas:**
+
 - Preocupaciones de privacidad
 - Falsos positivos/negativos
 - No se puede cambiar si se compromete
@@ -2823,10 +3077,12 @@ Existen cuatro categorías principales de factores de autenticación:
 #### **FACTOR 4: DESDE DÓNDE ACCEDES (Location)**
 
 **Definición:**
+
 - Ubicación geográfica o de red del usuario
 - Contexto de la autenticación
 
 **Ejemplos:**
+
 - Dirección IP
 - Geolocalización GPS
 - Red WiFi específica
@@ -2834,11 +3090,13 @@ Existen cuatro categorías principales de factores de autenticación:
 - País o región
 
 **Ventajas:**
+
 - Transparente para el usuario
 - Añade capa de seguridad
 - Puede detectar accesos sospechosos
 
 **Desventajas:**
+
 - No es un factor fuerte por sí solo
 - Puede ser spoofeado (VPNs)
 - Problemas de privacidad
@@ -2847,18 +3105,21 @@ Existen cuatro categorías principales de factores de autenticación:
 ### 11.3. Tipos de autenticación multifactor
 
 #### **2FA (Two-Factor Authentication)**
+
 - Requiere exactamente 2 factores
 - Combinación más común: contraseña + código SMS
 - Más seguro que solo contraseña
 - Ampliamente adoptado
 
 #### **MFA (Multi-Factor Authentication)**
+
 - Requiere 2 o más factores
 - Puede incluir 3 o más factores
 - Más seguro que 2FA
 - Usado en entornos de alta seguridad
 
 #### **Adaptive Authentication (Autenticación Adaptativa)**
+
 - Evalúa el riesgo en tiempo real
 - Solicita factores adicionales según contexto
 - Balance entre seguridad y usabilidad
@@ -2873,121 +3134,142 @@ Existen cuatro categorías principales de factores de autenticación:
 
 #### **SMS/Email**
 **Cómo funciona:**
+
 - Se envía un código por SMS o email
 - El usuario introduce el código
 - Valida la posesión del teléfono/email
 
 **Ventajas:**
+
 - Fácil de usar
 - No requiere apps adicionales
 - Ampliamente soportado
 
 **Desventajas:**
+
 - Vulnerable a SIM swapping
 - SMS pueden ser interceptados
 - Requiere cobertura móvil
 - No el método más seguro
 
 **Recomendación:**
+
 - Mejor que nada, pero no ideal
 - Preferir apps de autenticación si es posible
 
 #### **Aplicaciones de Autenticación**
 **Cómo funciona:**
+
 - Apps como Google Authenticator, Authy, Microsoft Authenticator
 - Generan códigos TOTP (Time-based One-Time Password)
 - Códigos cambian cada 30 segundos
 - Funcionan offline
 
 **Apps populares:**
+
 - **Google Authenticator**: Simple, ampliamente soportada
 - **Authy**: Sincronización entre dispositivos, backups
 - **Microsoft Authenticator**: Integración con Microsoft
 - **1Password**: Integrado con gestor de contraseñas
 
 **Ventajas:**
+
 - Más seguro que SMS
 - Funciona sin conexión
 - Códigos de un solo uso
 - No depende del operador móvil
 
 **Desventajas:**
+
 - Requiere instalar app
 - Si pierdes el dispositivo, pierdes acceso
 - Configuración inicial más compleja
 
 **Recomendación:**
+
 - Opción recomendada para la mayoría
 - Balance excelente seguridad/usabilidad
 - Guardar códigos de respaldo
 
 #### **Tokens Hardware**
 **Cómo funciona:**
+
 - Dispositivo físico que genera códigos o usa FIDO2/WebAuthn
 - Se conecta por USB, NFC o Bluetooth
 - Muy seguro
 - Ejemplos: YubiKey, Google Titan, SoloKeys
 
 **Ventajas:**
+
 - Extremadamente seguro
 - Resistente a phishing
 - No depende de batería o conectividad
 - Duradero
 
 **Desventajas:**
+
 - Costo (20-50€ por token)
 - Puede perderse
 - Requiere puerto USB o NFC
 - Menos conveniente
 
 **Recomendación:**
+
 - Para cuentas críticas (email, finanzas)
 - Máxima seguridad disponible
 - Inversión que vale la pena
 
 #### **Biometría**
 **Cómo funciona:**
+
 - Huella dactilar, reconocimiento facial, iris
 - Características únicas del usuario
 - Integrado en dispositivos modernos
 
 **Ventajas:**
+
 - Muy conveniente
 - No se puede olvidar
 - Rápido
 - Integrado en dispositivos
 
 **Desventajas:**
+
 - Falsos positivos/negativos
 - Preocupaciones de privacidad
 - No se puede cambiar si se compromete
 - Requiere hardware
 
 **Recomendación:**
+
 - Excelente para dispositivos locales
 - Combinar con otros factores
 - No usar como único factor
 
 #### **Notificaciones Push**
 **Cómo funciona:**
+
 - Se envía notificación push al dispositivo
 - Usuario aprueba o deniega el acceso
 - Puede incluir información de contexto
 - Ejemplos: Google Prompt, Microsoft Authenticator
 
 **Ventajas:**
+
 - Muy fácil de usar
 - Solo requiere aprobar/denegar
 - Información de contexto visible
 - Resistente a phishing
 
 **Desventajas:**
+
 - Requiere dispositivo móvil
 - Requiere conectividad
 - MFA fatigue (aprobar sin pensar)
 - Depende de notificaciones
 
 **Recomendación:**
+
 - Muy conveniente
 - Bueno para la mayoría de usuarios
 - Verificar siempre la información de contexto
@@ -3041,11 +3323,13 @@ Existen cuatro categorías principales de factores de autenticación:
 ### 11.6. Códigos de respaldo
 
 **Importancia:**
+
 - Si pierdes acceso al segundo factor, necesitas respaldo
 - Sin códigos de respaldo, puedes perder acceso permanentemente
 - Esenciales para recuperación de cuenta
 
 **Mejores prácticas:**
+
 - Generar códigos al habilitar MFA
 - Imprimir y guardar en lugar seguro (caja fuerte)
 - Almacenar cifrados en gestor de contraseñas
@@ -3053,6 +3337,7 @@ Existen cuatro categorías principales de factores de autenticación:
 - Actualizar si se regeneran
 
 **Almacenamiento seguro:**
+
 - Caja fuerte física
 - Gestor de contraseñas cifrado
 - USB cifrado en lugar seguro
@@ -3073,6 +3358,7 @@ El puesto de trabajo es la primera línea de defensa en seguridad informática. 
 La política de mesas limpias es un conjunto de reglas para mantener el puesto de trabajo físico seguro y libre de información sensible cuando no se está utilizando.
 
 **Objetivos:**
+
 - Prevenir acceso no autorizado a información
 - Proteger documentos sensibles
 - Mantener orden y seguridad
@@ -3099,6 +3385,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
    - Cables de seguridad para equipos
 
 **Implementación:**
+
 - Políticas claras y documentadas
 - Formación de empleados
 - Auditorías periódicas
@@ -3109,12 +3396,14 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 
 #### **Antivirus/Antimalware**
 **Función:**
+
 - Detectar, prevenir y eliminar malware
 - Escanear archivos en tiempo real
 - Analizar comportamiento sospechoso
 - Actualizar definiciones regularmente
 
 **Características clave:**
+
 - Protección en tiempo real
 - Actualizaciones automáticas
 - Escaneo bajo demanda
@@ -3122,11 +3411,13 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 - Reporting y logs
 
 **Soluciones populares:**
+
 - **Empresarial**: CrowdStrike, SentinelOne, Microsoft Defender for Endpoint
 - **PYME**: Bitdefender, Kaspersky, ESET
 - **Personal**: Windows Defender (gratuito y efectivo)
 
 **Mejores prácticas:**
+
 - Mantener siempre actualizado
 - No deshabilitar protección en tiempo real
 - Escanear regularmente
@@ -3135,18 +3426,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 
 #### **Firewall**
 **Función:**
+
 - Controlar tráfico de red entrante y saliente
 - Bloquear conexiones no autorizadas
 - Filtrar tráfico malicioso
 - Proteger contra accesos no autorizados
 
 **Tipos:**
+
 - **Firewall de software**: Integrado en el SO (Windows Firewall)
 - **Firewall de hardware**: Dispositivo dedicado o router
 - **Firewall personal**: Para equipos individuales
 - **Firewall empresarial**: Para redes corporativas
 
 **Configuración básica:**
+
 - Bloquear todo el tráfico entrante no solicitado
 - Permitir solo aplicaciones necesarias
 - Registrar actividad sospechosa
@@ -3154,18 +3448,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 
 #### **Actualizaciones de software**
 **Importancia:**
+
 - Corregir vulnerabilidades de seguridad
 - Mejorar rendimiento y estabilidad
 - Añadir nuevas características
 - Mantener compatibilidad
 
 **Riesgos de no actualizar:**
+
 - Vulnerabilidades conocidas sin parchear
 - Exposición a ataques
 - Incompatibilidad con software seguro
 - Incumplimiento de normativas
 
 **Estrategia de actualización:**
+
 - Actualizaciones automáticas cuando sea posible
 - Pruebas antes de despliegue masivo
 - Priorizar parches de seguridad
@@ -3175,6 +3472,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 12.4. Cifrado de datos
 
 **Importancia:**
+
 - Proteger datos en caso de robo del dispositivo
 - Cumplir con normativas de protección de datos
 - Prevenir acceso no autorizado
@@ -3201,6 +3499,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
    - Ejemplos: USBs con teclado, VeraCrypt
 
 **Implementación:**
+
 - Habilitar cifrado en todos los dispositivos
 - Gestionar claves de recuperación
 - Backups de claves
@@ -3210,6 +3509,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 12.5. Dispositivos externos
 
 **Riesgos:**
+
 - Introducción de malware
 - Pérdida de datos sensibles
 - Robo de información
@@ -3234,6 +3534,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
    - Restringir grabación de datos
 
 **Controles técnicos:**
+
 - Deshabilitar puertos USB si no son necesarios
 - Software de control de dispositivos
 - DLP (Data Loss Prevention)
@@ -3244,18 +3545,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 **BYOD - Trae tu propio dispositivo:**
 
 **Ventajas:**
+
 - Empleados más cómodos
 - Reducción de costos de hardware
 - Familiaridad con dispositivos
 - Flexibilidad
 
 **Riesgos:**
+
 - Mezcla de datos personales y corporativos
 - Dificultad de controlar seguridad
 - Pérdida de datos si se pierde el dispositivo
 - Compliance regulatorio
 
 **Políticas BYOD:**
+
 - Definir qué dispositivos están permitidos
 - Requerir cifrado
 - Requerir contraseñas fuertes
@@ -3267,6 +3571,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 **Trabajo remoto:**
 
 **Riesgos adicionales:**
+
 - Redes WiFi públicas inseguras
 - Dispositivos compartidos con familia
 - Menor supervisión
@@ -3301,18 +3606,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 12.7. Bloqueo de sesión
 
 **Importancia:**
+
 - Prevenir acceso no autorizado cuando nos ausentamos
 - Proteger información sensible
 - Requisito de muchas normativas
 - Hábito fundamental de seguridad
 
 **Configuración:**
+
 - Bloqueo automático tras inactividad (5-10 minutos)
 - Contraseña o biometría para desbloquear
 - Windows + L para bloqueo manual inmediato
 - No compartir contraseñas de desbloqueo
 
 **Buenas prácticas:**
+
 - Bloquear SIEMPRE al ausentarse, incluso brevemente
 - No dejar sesiones abiertas en áreas públicas
 - Cerrar sesión al finalizar el día
@@ -3321,17 +3629,20 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 12.8. Copias de seguridad
 
 **Importancia en el puesto de trabajo:**
+
 - Protección contra fallos de hardware
 - Recuperación ante ransomware
 - Preservación de trabajo del usuario
 - Cumplimiento de políticas de retención
 
 **Responsabilidades:**
+
 - **TI**: Proporcionar herramientas y automatización
 - **Usuario**: Seguir políticas y verificar backups
 - **Ambos**: Garantizar que los datos críticos están protegidos
 
 **Mejores prácticas:**
+
 - Guardar archivos en ubicaciones respaldadas automáticamente
 - No almacenar datos críticos solo en el escritorio
 - Verificar que los backups se realizan
@@ -3341,6 +3652,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 12.9. Uso adecuado de recursos empresariales
 
 **Principios:**
+
 - Usar recursos solo para fines profesionales
 - Respetar políticas de uso aceptable
 - No instalar software no autorizado
@@ -3348,6 +3660,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 - Proteger credenciales de acceso
 
 **Actividades prohibidas:**
+
 - Descarga de contenido ilegal
 - Uso personal excesivo
 - Instalación de software pirata
@@ -3355,6 +3668,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 - Compartir credenciales
 
 **Consecuencias:**
+
 - Sanciones disciplinarias
 - Despido
 - Acciones legales
@@ -3387,18 +3701,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 13.2. Principios fundamentales
 
 **Defensa en profundidad:**
+
 - Múltiples capas de seguridad
 - No confiar en una única medida
 - Combinar tecnología, procesos y personas
 - Redundancia en controles críticos
 
 **Mejora continua:**
+
 - La seguridad no es un destino, es un viaje
 - Las amenazas evolucionan constantemente
 - Adaptarse a nuevas técnicas de ataque
 - Aprendizaje de incidentes
 
 **Balance seguridad/usabilidad:**
+
 - Seguridad excesiva puede ser contraproducente
 - Los usuarios deben poder trabajar
 - Encontrar el punto óptimo
@@ -3407,6 +3724,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 13.3. Tendencias futuras
 
 **Amenazas emergentes:**
+
 - IA generativa para ataques más sofisticados
 - Deepfakes para ingeniería social
 - Ataques a la cadena de suministro
@@ -3414,6 +3732,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 - Amenazas a IoT y dispositivos conectados
 
 **Tecnologías defensivas:**
+
 - Zero Trust Architecture
 - AI/ML para detección de amenazas
 - Automatización de respuesta (SOAR)
@@ -3421,6 +3740,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 - Identidad como nuevo perímetro
 
 **Regulación:**
+
 - Mayor exigencia de cumplimiento
 - Responsabilidad personal de directivos
 - Sanciones más severas
@@ -3429,6 +3749,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ### 13.4. Recomendaciones finales
 
 **Para organizaciones:**
+
 1. Invertir en formación y concienciación
 2. Implementar múltiples capas de seguridad
 3. Mantener sistemas actualizados
@@ -3437,6 +3758,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 6. Fomentar cultura de seguridad
 
 **Para individuos:**
+
 1. Usar contraseñas fuertes y únicas
 2. Habilitar MFA en todas las cuentas
 3. Mantener software actualizado
@@ -3445,6 +3767,7 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 6. Reportar incidentes de seguridad
 
 **Recuerda:**
+
 - La seguridad es responsabilidad de todos
 - Pequeñas acciones hacen gran diferencia
 - La prevención es la mejor estrategia
@@ -3480,18 +3803,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ## NORMATIVA Y ESTÁNDARES DE REFERENCIA
 
 **Regulaciones:**
+
 - RGPD (UE) 2016/679 - Protección de datos
 - LOPDGDD 3/2018 - Adaptación española
 - NIS2 - Seguridad de redes y sistemas de información
 - ePrivacy - Privacidad en comunicaciones electrónicas
 
 **Estándares:**
+
 - ISO 27001 - Sistemas de gestión de seguridad de la información
 - ISO 27002 - Controles de seguridad
 - NIST Cybersecurity Framework - Marco de ciberseguridad
 - PCI DSS - Seguridad de datos de tarjetas de pago
 
 **Mejores prácticas:**
+
 - ITIL - Gestión de servicios de TI
 - COBIT - Gobernanza de TI
 - CIS Controls - Controles de seguridad críticos
@@ -3501,18 +3827,21 @@ La política de mesas limpias es un conjunto de reglas para mantener el puesto d
 ## RECURSOS ADICIONALES
 
 **Organismos de referencia:**
+
 - INCIBE (Instituto Nacional de Ciberseguridad de España)
 - AEPD (Agencia Española de Protección de Datos)
 - CCN-CERT (Centro Criptológico Nacional)
 - ENISA (Agencia de Ciberseguridad de la UE)
 
 **Portales de información:**
+
 - osi.incibe.es - Oficina de Seguridad del Internauta
 - aepd.es - Agencia Española de Protección de Datos
 - ccn-cert.cni.es - Centro Criptológico Nacional
 - haveibeenpwned.com - Verificar brechas de datos
 
 **Formación:**
+
 - Coursera: Cybersecurity Specialization
 - edX: Introduction to Cyber Security
 - SANS Institute: Formación especializada
