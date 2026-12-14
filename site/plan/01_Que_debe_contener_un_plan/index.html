@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Qué es un plan de transformación digital, por qué se hace y cómo debe construirse paso a paso: diagnóstico, objetivos, prioridades, hoja de ruta, ejecución y medición.">
+        <meta name="description" content="Qué es un plan de transformación digital, por qué se hace y cómo debe construirse paso a paso, aplicado al perfil de Desarrollo de Aplicaciones Web: diagnóstico, objetivos, prioridades, hoja de ruta, ejecución y medición.">
       
       
       
@@ -1268,6 +1268,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#44-la-palanca-propia-del-perfil-de-daw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4 La palanca propia del perfil de DAW
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#43-alineacion-con-la-estrategia-del-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1491,6 +1502,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="8. Errores que invalidan un plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-los-errores-propios-del-ciclo-de-daw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Y los errores propios del ciclo de DAW
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1766,6 +1794,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#44-la-palanca-propia-del-perfil-de-daw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.4 La palanca propia del perfil de DAW
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#43-alineacion-con-la-estrategia-del-negocio" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1990,6 +2029,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Errores que invalidan un plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#y-los-errores-propios-del-ciclo-de-daw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Y los errores propios del ciclo de DAW
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2074,6 +2130,53 @@
 
 
 <h1 id="el-plan-de-transformacion-digital">El plan de transformación digital</h1>
+<p><strong>Módulo:</strong> Digitalización aplicada al sistema producto · Desarrollo de Aplicaciones Web (DAW)</p>
+<div class="admonition abstract">
+<p class="admonition-title">El encuadre: de dónde viene este material</p>
+<p>El procedimiento de un plan de transformación digital es <strong>universal</strong>: lo aplica una
+siderurgia, un hospital o un retailer. Lo que <strong>no</strong> es universal es <strong>dónde está la
+palanca</strong>.</p>
+<p>Este material está escrito para el <strong>perfil de DAW</strong>, y por eso en cada fase se indica <strong>qué
+decide el equipo de desarrollo</strong> y qué es, en cada caso, <strong>decisión de otro perfil</strong>.
+La regla es simple: <strong>el plan se sostiene sobre el software que escribes</strong>, y no sobre
+el datacenter que alquila tu proveedor.</p>
+<table>
+<thead>
+<tr>
+<th>Palanca</th>
+<th>Qué decide el equipo de DAW</th>
+<th>Qué decide otro perfil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Producto digital</strong></td>
+<td>Qué datos se capturan, dónde, cómo se validan y cómo se consultan</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Conectividad con la OT</strong></td>
+<td>Qué gateways y protocolos se integra (OPC-UA, MQTT, REST)</td>
+<td>Diseño de la red y la seguridad (ASIR)</td>
+</tr>
+<tr>
+<td><strong>Sistema de gestión</strong></td>
+<td>Qué expone el ERP y cómo se consume (API, integraciones)</td>
+<td>El proyecto de ERP (ASIR)</td>
+</tr>
+<tr>
+<td><strong>Datos</strong></td>
+<td>Modelo de datos, calidad y validación de la entrada</td>
+<td>Gobierno del dato (dirección)</td>
+</tr>
+<tr>
+<td><strong>Personas</strong></td>
+<td>La formación y la experiencia de uso de las herramientas</td>
+<td>Dirección y RRHH</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Materiales de este bloque</p>
 <table>
@@ -2471,6 +2574,97 @@ medición</strong>: qué herramienta, en qué condiciones, cuándo.</p>
 nadie puede decir qué habría que dejar de hacer para poder cumplirla, es una declaración de
 intenciones.</p>
 </div>
+<h3 id="44-la-palanca-propia-del-perfil-de-daw">4.4 La palanca propia del perfil de DAW</h3>
+<p>En una planta industrial, la mayor parte de la tecnología <strong>ya está comprada</strong>: los CNC, el ERP,
+los sensores. Lo que <strong>no</strong> está resuelto es la capa que conecta una cosa con otra, y esa capa
+<strong>es software</strong>. Por eso, para el perfil de DAW, el plan no empieza por elegir tecnología: empieza
+por <strong>decidir qué datos se capturan y cómo llegan al software que escribes</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">La jerarquía de decisiones de un plan de DAW</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Capturar  ➜  Integrar  ➜  Validar  ➜  Presentar  ➜  Analizar
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Palanca</th>
+<th>Qué decides como DAW</th>
+<th>Herramientas del ciclo</th>
+<th>Error típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capturar</strong></td>
+<td>Qué datos se toman de la máquina y con qué frecuencia</td>
+<td>Sensores, gateways, OPC-UA, MQTT</td>
+<td>Capturarlo todo: el dato que no se usa es coste</td>
+</tr>
+<tr>
+<td><strong>Integrar</strong></td>
+<td>Cómo se conecta tu aplicación con el ERP y con la OT</td>
+<td>APIs REST, webhooks, colas de mensajes</td>
+<td>Duplicar el dato: dos fuentes de verdad</td>
+</tr>
+<tr>
+<td><strong>Validar</strong></td>
+<td>Qué se acepta y qué se rechaza, y dónde</td>
+<td>Validación en cliente y en servidor, tipos, reglas</td>
+<td>Validar sólo en el formulario: el servidor es la frontera real</td>
+</tr>
+<tr>
+<td><strong>Presentar</strong></td>
+<td>Cómo se ve y se usa en cada rol y dispositivo</td>
+<td>HTML, CSS, JS, diseño responsivo, accesibilidad</td>
+<td>Una interfaz para todos: el operario de planta y el director no son el mismo usuario</td>
+</tr>
+<tr>
+<td><strong>Analizar</strong></td>
+<td>Qué se extrae del histórico y con qué objetivo</td>
+<td>SQL, agregaciones, informes, API</td>
+<td>Analítica sobre datos que nadie captura</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">La dependencia que hunde los proyectos de DAW</p>
+<p>No se puede construir una aplicación sobre un modelo de datos que nadie ha definido. El orden
+es <strong>modelo de datos → captura → integración → interfaz</strong>: al revés, se acaba escribiendo dos
+veces el mismo código y acabas con dos fuentes de verdad para el mismo dato.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Qué NO es decisión de DAW</p>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Perfil que la toma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseño de la red de planta, segmentación OT/IT, cortafuegos</td>
+<td>ASIR / infraestructura</td>
+</tr>
+<tr>
+<td>Proveedor y licenciamiento del ERP</td>
+<td>Dirección + ASIR</td>
+</tr>
+<tr>
+<td>Modelo de negocio, precios, contrato con el cliente</td>
+<td>Dirección / comercial</td>
+</tr>
+<tr>
+<td>Gobierno del dato, quién puede ver qué</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td><strong>Qué datos captura la aplicación y cómo los presenta</strong></td>
+<td><strong>DAW</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
 <h3 id="43-alineacion-con-la-estrategia-del-negocio">4.3 Alineación con la estrategia del negocio</h3>
 <p>El plan <strong>no puede vivir al lado de la estrategia del negocio</strong>: tiene que ser su traducción
 operativa. La prueba es directa: <strong>cada objetivo del plan debe contribuir a un objetivo
@@ -2636,7 +2830,7 @@ riesgos no es que no tenga riesgos: es que los tiene <strong>sin gestionar</stro
 <h2 id="6-fase-3-ejecucion-y-gestion-del-cambio">6. Fase 3 · Ejecución y gestión del cambio</h2>
 <h3 id="61-el-ciclo-de-implantacion">6.1 El ciclo de implantación</h3>
 <p>El camino desde la idea hasta la operación habitual:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Análisis ➜ Selección ➜ Pilotaje ➜ Despliegue ➜ Operación ➜ Mejora continua
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Análisis ➜ Selección ➜ Pilotaje ➜ Despliegue ➜ Operación ➜ Mejora continua
 </span></code></pre></div>
 <table>
 <thead>
@@ -2781,6 +2975,7 @@ cuarto, y es el que más valor da:</p>
 <th>Bloque</th>
 <th>Pregunta</th>
 <th>Ejemplo de indicador</th>
+<th>Palanca DAW típica</th>
 </tr>
 </thead>
 <tbody>
@@ -2788,21 +2983,25 @@ cuarto, y es el que más valor da:</p>
 <td><strong>Negocio</strong></td>
 <td>¿Estamos ganando?</td>
 <td>OEE, lead time, coste por unidad, NPS, conversión</td>
+<td>—</td>
 </tr>
 <tr>
 <td><strong>Proceso digital</strong></td>
 <td>¿Lo estamos haciendo bien?</td>
 <td>% de procesos digitalizados, cobertura de sensores, tasa de adopción</td>
+<td>Cobertura de captura, % de datos validados</td>
 </tr>
 <tr>
 <td><strong>Tecnología</strong></td>
 <td>¿Está el sistema sano?</td>
 <td>Disponibilidad, % de integración, deuda técnica, incidencias</td>
+<td>Tasa de error de las APIs, tiempo de respuesta, cobertura de tests</td>
 </tr>
 <tr>
 <td><strong>Personas</strong></td>
 <td>¿Lo está adoptando la gente?</td>
 <td>% de usuarios activos, horas de formación, tasa de rotación de clave</td>
+<td>Adopción por rol, uso de la PWA</td>
 </tr>
 </tbody>
 </table>
@@ -2814,7 +3013,7 @@ pronto permite corregir antes de que sea irreversible.</p>
 </div>
 <h3 id="73-el-ciclo-pdca">7.3 El ciclo PDCA</h3>
 <p>La revisión del plan no es un informe anual: es un ciclo.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Plan ➜ Do ➜ Check ➜ Act ➜ (y vuelta a empezar)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Plan ➜ Do ➜ Check ➜ Act ➜ (y vuelta a empezar)
 </span></code></pre></div>
 <ul>
 <li><strong>Plan</strong>: los objetivos y la hoja de ruta revisados con los datos del trimestre.</li>
@@ -2904,7 +3103,38 @@ línea base con su método es lo que convierte una impresión en un indicador de
 <tr>
 <td>12</td>
 <td>Sin registro de riesgos</td>
-<td>Identifícalos y mítigalos antes de empezar</td>
+<td>Identifícalos y mitígalos antes de empezar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="y-los-errores-propios-del-ciclo-de-daw">Y los errores propios del ciclo de DAW</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Por qué resta puntos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proponer acciones que no puede hacer un desarrollador web</strong></td>
+<td>«Migrar a un datacenter propio» o «renovar el ERP» no son acciones de DAW: son de ASIR o de dirección</td>
+</tr>
+<tr>
+<td><strong>Confundir el software con la infraestructura</strong></td>
+<td>El ERP y el servidor son del proveedor de sistemas; el 90 % de lo que decides está en el código</td>
+</tr>
+<tr>
+<td><strong>Medir sólo lo que da el proveedor</strong></td>
+<td>El hosting y el ERP los mide otro. Tu plan tiene que medir lo tuyo: cobertura de captura, validación, integración</td>
+</tr>
+<tr>
+<td><strong>Escribir el plan como si fuera de «administración de sistemas»</strong></td>
+<td>Hablar de RAID, DNS o Active Directory es el perfil de ASIR, no el tuyo</td>
+</tr>
+<tr>
+<td><strong>Dar por hecho que el dato existirá</strong></td>
+<td>Si nadie define qué se captura y cómo se valida, la aplicación se queda sin insumo</td>
 </tr>
 </tbody>
 </table>
@@ -2912,7 +3142,8 @@ línea base con su método es lo que convierte una impresión en un indicador de
 <h2 id="9-resumen-del-procedimiento">9. Resumen del procedimiento</h2>
 <ol>
 <li><strong>Diagnostica antes de proponer.</strong> Inventario IT/OT, mapa de procesos real, DAFO y madurez
-   digital: con datos, no con recuerdos.</li>
+   digital: con datos, no con recuerdos. Y recuerda que <strong>tu palanca es el software</strong>: antes de
+   decidir qué tecnología se compra, decide qué datos se capturan y cómo llegan a tu aplicación.</li>
 <li><strong>Define la visión y los objetivos.</strong> Visión a 3-5 años y objetivos medibles con línea base,
    meta y plazo, alineados con la estrategia del negocio.</li>
 <li><strong>Prioriza con criterio.</strong> Matriz impacto/esfuerzo, mapa de dependencias, quick wins primero.</li>

@@ -20,7 +20,7 @@ icon: material/factory
 ## 1. La empresa
 
 **Grupo Ferreyo SL** es un **grupo industrial** especializado en la fabricación de componentes
-metálicos para el sector delutz automoción y energies renewable. Fundada en 1998 en Vila-real
+metálicos para los sectores de **automoción** y **energía solar**. Fundada en 1998 en Vila-real
 (Castellón), tiene dos plantas y un centro de distribución.
 
 | Campo | Dato |
@@ -30,20 +30,26 @@ metálicos para el sector delutz automoción y energies renewable. Fundada en 19
 | **Plantilla** | 118 personas: 96 en planta (4 turnos), 11 en calidad, 6 en mantenimiento, 5 en administración y ventas |
 | **Instalaciones** | Planta 1 (Vila-real): Mecanizado y tratamiento superficial. Planta 2 (Onda): Estampación y soldadura. Centro de distribución (Vila-real) |
 | **Instalaciones productivas** | 34 máquinas: 12 centros de mecanizado CNC, 6 prensas, 4 líneas de soldadura robotizada, 4 cabinas de tratamiento superficial, 8 líneas de montaje, 1 línea de acabado |
-| **Machines críticas** | 5 centros CNC de 5 ejes, 1 línea de soldadura robotizada (ABB IRB 6700), 1 cabina de tratamiento térmico (horno de 1.200 °C) |
+| **Máquinas críticas** | 5 centros CNC de 5 ejes, 1 línea de soldadura robotizada (ABB IRB 6700), 1 cabina de tratamiento térmico (horno de 1.200 °C) |
 | **Sistemas de gestión** | ERP (Sage X3) para finanzas, compras y ventas. SQE de calidad propio en Access. Hojas de cálculo Excel para OEE y producción. No hay MES |
 | **OT / sensores** | Los 5 CNC de 5 ejes y la línea de soldadura robotizada **saben fabricar**, pero **no comunican**: cada uno tiene su propio panel. Ninguna máquina emite datos a un sistema central |
-| **Mantenimiento** | Preventive correctivo y preventivo, gestionado en Excel. **No hay histórico de fallos**: se conserva la última hoja de reparación |
+| **Mantenimiento** | Correctivo y preventivo, gestionado en Excel. **No hay histórico de fallos**: se conserva la última hoja de reparación |
 | **Calidad** | **3.800 retrabajos al año** por piezas fuera de tolerancia. No hay trazabilidad por lote |
 | **Trazabilidad** | Cada lote lleva una papeleta física. El tiempo de búsqueda del histórico de un lote es de **~20 min** |
-| **Proveedor de datos** | Se han contratado dos intentos anteriores de proyecto MES (2019 y 2022), **ambos abortados** por costes y falta de integración con la planta real |
+| **Antecedentes** | Se han contratado dos intentos anteriores de proyecto MES (2019 y 2022), **ambos abortados** por costes y falta de integración con la planta real |
 | **Clientes principales** | 3 clientes de automoción (el 62 % de la facturación) con requisitos de trazabilidad ISO 9001 e IATF 16949; 2 clientes de energía solar (el 24 %) |
+| **Producto digital propio** | **Intranet de planta** (aplicación web): partes de trabajo, checklist de arranque, consulta de órdenes, registro de incidencias y aviso de calidad. **Es el único sistema de la empresa que usa el personal de planta a diario** |
+| **Stack del equipo de desarrollo** | HTML, CSS y JavaScript (ES6+); React 18 para el cliente; Node.js 22 + Express para el servidor; PostgreSQL 16; Vite como empaquetador; npm; Nginx como servidor web; despliegue con GitHub Actions |
+| **Equipo de desarrollo** | **3 personas**: 2 devs fullstack y 1 diseñador. Son los únicos del perfil de DAW de la empresa |
+| **Despliegue** | Una máquina virtual en un proveedor europeo: 4 vCPU, 8 GB RAM. PostgreSQL en la misma instancia. Estáticos servidos por Nginx con caché |
+| **Tráfico de la intranet** | 1.900 usuarios/mes · 14.000 páginas vistas/mes · 240 usuarios concurrentes en el pico de cambio de turno |
+| **Dependencias de producción** | 187 paquetes npm (`npm ls --prod`) |
 
 ### Contexto sectorial
 
 El sector del componente metálico para automoción vive bajo una **presión de coste extrema**: los
 clientes envían cada año su *quotation* con reducciones de precio del 3-5 % anual, y los márgenes se
-han reducido un 41 % en los últimos cinco años. Al mismo tiempo, la*IATF 16949* y la presión de
+han reducido un 41 % en los últimos cinco años. Al mismo tiempo, la *IATF 16949* y la presión de
 clientes como *Tier-1* exigen **trazabilidad completa y medición digital del proceso**.
 
 ---
@@ -84,7 +90,51 @@ de aquí, no sustituirlos.
 | **Ancho de banda de planta** | 20 Mbps, **sin QoS** | Las cámaras de calidad consumen el 40 % del ancho de banda en turno |
 | **Cumplimiento de IATF 16949** | **Parcial**: trazabilidad de lote solo en papel | Auditoría externa de 2024: 3 no conformidades mayores |
 
-### 2.3 Línea base de personas y cultura
+### 2.3 Línea base técnica del producto digital
+
+Esta es la **línea base del software**, que es la parte del sistema que el equipo de desarrollo
+controla. Todo lo que aparece en esta tabla es medible con herramientas del ciclo.
+
+=== "Entorno cliente"
+
+    | Parámetro | Valor | Cómo se ha medido |
+    |---|---|---|
+    | **Peso medio de la página de inicio** | **3,4 MB** | Lighthouse 12.4, Chrome 130, perfil *Mobile* (Moto G Power), 5 ejecuciones, mediana del campo *Total Byte Weight* |
+    | **Peso medio de la parte de trabajo** | **5,1 MB** | Ídem, sobre 10 partes de trabajo representativas |
+    | **Peso del bundle JavaScript** | **712 KB** | `npm run build --stats` (1 *entry* principal, sin *code splitting*) |
+    | **Peticiones HTTP por carga** | **118** | DevTools, pestaña Network |
+    | **Core Web Vitals** | LCP **4,4 s** · CLS 0,21 · INP 260 ms | Lighthouse 12.4, perfil *Mobile* |
+    | **Lighthouse** | Rendimiento 38 · Accesibilidad 54 · Buenas prácticas 66 | Lighthouse 12.4, perfil *Mobile* |
+    | **Imágenes** | 640 ficheros, media **240 KB**, en PNG y JPEG sin comprimir | Inventario de los estáticos servidos |
+
+=== "Entorno servidor"
+
+    | Parámetro | Valor | Cómo se ha medido |
+    |---|---|---|
+    | **Consultas a PostgreSQL por parte de trabajo** | **27** | Registro de consultas (`pg_stat_statements`) |
+    | **Consultas a la API del ERP** | **9 por parte de trabajo**, sin caché | Registro del cliente HTTP |
+    | **Tiempo de respuesta del servidor (p95)** | **1.840 ms** | Carga sintética sobre el endpoint de partes de trabajo |
+    | **Validación de entrada** | **Sólo en el cliente**: el servidor acepta cualquier JSON | Revisión de código de los 4 endpoints de escritura |
+    | **API del ERP** | No expone endpoints: **se consulta por ODBC desde el servidor** | Documentación del proveedor |
+    | **Caché de aplicación** | **Ninguna**: cada parte de trabajo reconsulta el ERP | Revisión de código |
+
+=== "Despliegue"
+
+    | Parámetro | Valor | Cómo se ha medido |
+    |---|---|---|
+    | **Tiempo de *build*** | 4 min 20 s | GitHub Actions, historial de los 30 últimos despliegues |
+    | **Despliegues al mes** | 34 | Historial de GitHub Actions |
+    | **Cobertura de tests** | **12 %** | `nyc report` sobre la suite |
+
+!!! warning "El dato que reencuadra todo el caso"
+
+    El **servidor acepta cualquier JSON sin validar**. Es decir: **la frontera de confianza de la
+    aplicación está mal puesta**. La intranet se usa en el taller, con tablets compartidos
+    conectados a la red de fábrica, y cualquiera que alcance el servidor puede escribir una parte
+    de trabajo falsificada. Este no es un problema de OT ni de hardware: **es un error de
+    validación en el servidor**, y es exactamente del perfil de DAW.
+
+### 2.4 Línea base de personas y cultura
 
 | Parámetro | Valor | Cómo se ha medido |
 |---|---|---|
@@ -93,7 +143,7 @@ de aquí, no sustituirlos.
 | **Perfiles de datos / analytics** | **0 en plantilla**. 1 persona de sistemas (formada en el legacy) | Analítica de plantilla |
 | **Rotación de personal de planta** | **11 % anual** | Registro de personal |
 | **Encuesta de clima digital (2025)** | **2,1 / 5** en «la empresa me forma para el futuro» | 71 respuestas sobre 96 de planta (74 %) |
-| **Champions identificados** | **1** (jefe de mantenimiento, Sunshine voluntaría) | — |
+| **Champions identificados** | **1** (jefe de mantenimiento, voluntario) | — |
 
 ---
 
@@ -114,7 +164,7 @@ impresiones: están medidos y localizados.**
 
     Los **dos intentos anteriores de MES (2019 y 2022) se abortaron**. Los motivos están
     documentados: presupuesto de 480.000 € que se disparó al 1,6 M€ por las personalizaciones
-    por cliente, y ninguna integración real con la planta porque seGuireon por **estado de la
+    por cliente, y ninguna integración real con la planta porque se guiaron por el **estado de la
     máquina** y no por el estado de la pieza. **Cualquier plan que no responda a por qué fallaron
     esos dos proyectos está condenado a repetirlos.**
 
@@ -143,24 +193,34 @@ Sobre esta situación hay **cinco frentes** por los que se puede actuar. No todo
 peso, y elegir bien es parte del criterio del procedimiento: un plan que intenta abordar los cinco
 a la vez acaba sin foco.
 
-| # | Ámbito | Qué decide el equipo | Palanca técnica |
-|---|---|---|---|
-| A | **Datos y conectividad de planta (IT/OT)** | Si conviene invertir en instrumentar las 28 máquinas sin datos y en una red preparada: sin datos reales no hay ni MES, ni mantenimiento predictivo, ni trazabilidad | Sensores y gateways, protocolos abiertos (OPC-UA, MQTT), red segmentada con QoS |
-| B | **Trazabilidad y calidad** | Si el proyecto debe incluir la trazabilidad real del proceso (parámetros, operario, máquina) que exige la IATF 16949, o si se pospone y se vive con el papel | Registro de parámetros en proceso, identificación de lote automática, conexión con la SQE |
-| C | **Mantenimiento predictivo** | Si merece la penaDotar a mantenimiento con histórico de fallos y modelos de predicción sobre los 5 CNC críticos, en lugar de seguir con el mantenimiento correctivo y la hoja Excel | Registro de fallos, sensores de vibración y temperatura, gemelo digital del activo crítico |
-| D | **Modelo de negocio y servicios** | Si conviene ir más allá de fabricar componentes: vender la capacidad instalada del cliente (disponibilidad, calidad) como un servicio con SLA | Sensorización del producto en uso, contratos de servicio, analítica de cumplimiento |
-| E | **Personas y cultura digital** | Si la formación y la gestión del cambio son un frente propio con presupuesto y calendario, o si se tratan como un coste accesorio del proyecto técnico | Formación por rol, champion interno por turno, rituales de datos |
+| # | Ámbito | Qué decide el equipo | Palanca técnica | ¿Es decisión de DAW? |
+|---|---|---|---|---|
+| A | **Datos y conectividad de planta (IT/OT)** | Si conviene invertir en instrumentar las 28 máquinas sin datos y en una red preparada: sin datos reales no hay ni MES, ni mantenimiento predictivo, ni trazabilidad | Sensores y gateways, protocolos abiertos (OPC-UA, MQTT), red segmentada con QoS | **Parcial**: el *gateway* y el modelo de datos, sí; la red, no |
+| B | **Validación e integridad del producto digital** | Si la intranet de planta debe dejar de aceptar cualquier JSON y pasar a validar en el servidor, con autenticación por rol y registro de auditoría de quién firma cada parte de trabajo | Validación en servidor, esquemas y tipos, sesiones, control de acceso, registro de auditoría | **Sí, íntegramente** |
+| C | **Rendimiento y peso del producto digital** | Si se acepta que el operario de turno no puede hacer su parte de trabajo con un LCP de 4,4 s en la red de planta, y qué parte del peso se elimina: imágenes, JavaScript o peticiones a la API | Compresión de imágenes, `srcset`, carga diferida, *code splitting*, caché de servidor, consulta única a la base de datos | **Sí, íntegramente** |
+| D | **Integración con el ERP y con la OT** | Si se integra el ERP por API en lugar de por ODBC, y de dónde sale el dato de máquina: gateway propio o servicio de un proveedor de IIoT | Cliente HTTP, API REST, *webhooks*, cola de mensajes, modelo de datos unificado | **Sí**: es diseño de integración |
+| E | **Datos y analítica de planta** | Si merece la pena registrar el histórico de fallos para alimentar el mantenimiento predictivo de los 5 CNC críticos, en lugar de seguir con el mantenimiento correctivo y la hoja Excel | Modelo de datos de eventos, sensores de vibración y temperatura, gemelo digital del activo crítico | **Sí** para el modelo de datos y la aplicación; los sensores, no |
 
 !!! question "Las tres decisiones que condicionan el resto"
 
     1. **¿Cuál de los cinco frentes entra en el plan?** Los cinco son reales, pero un plan con
        cinco objetivos no es un plan: es una lista de deseos.
 
-    2. **¿Qué partes van juntas?** Los frentes A, B y C **dependen de la misma infraestructura de
-       datos**. Resolverlos juntos sale mucho más barato que tres proyectos separados que
-       compran tres veces los mismos sensores.
+    2. **¿Qué partes van juntas?** Los frentes B, C y D **tocan la misma aplicación**: si se
+       van a tocar, conviene tocarlos en la misma fase en lugar de abrir tres proyectos
+       sucesivos sobre el mismo código.
 
     3. **¿Qué se deja fuera y por qué?** Un plan que no dice qué deja fuera no ha decidido nada.
+
+!!! warning "El filtro que decide qué puede hacer este equipo"
+
+    De los cinco frentes, **tres son de DAW** (B, C y D), uno es compartido (A) y el de personas
+    y cultura es de dirección, no del equipo técnico. Un plan que incluyera los cinco, con el
+    equipo de desarrollo como único responsable, **sería inviable**: el equipo no puede segmentar
+    una red ni decidir la política de formación.
+
+    La pregunta útil no es «¿qué frentes elegimos?», sino **«¿qué parte de cada frente nos
+    corresponde?»**.
 
 ---
 
@@ -187,7 +247,7 @@ quedarían así:
 
 | Fase | Qué habría que decidir |
 |---|---|
-| **1 · Diagnóstico y visión** | Qué frente de los cinco se aborda, en qué nivel de madurez digital está la empresa, qué visión a 3 años se propone y qué objetivos medibles se fijan con su línea base |
+| **1 · Diagnóstico y visión** | Qué frente de los cinco se aborda y **qué parte corresponde al equipo de DAW**, en qué nivel de madurez digital está la empresa, qué visión a 3 años se propone y qué objetivos medibles se fijan con su línea base |
 | **2 · Priorización y hoja de ruta** | Qué iniciativas entran, cuáles son *quick wins* y cuáles proyectos estratégicos, cómo se ordenan por dependencias y qué recursos, responsables y riesgos se asignan |
 | **3 · Ejecución y gestión del cambio** | Cómo se implanta por fases, qué formación necesita cada turno y cómo se gestiona la resistencia previsible del personal de planta |
 | **4 · Medición y mejora** | Qué KPIs miden el avance, con qué método y con qué frecuencia se revisa y se corrige el plan |
@@ -202,6 +262,11 @@ indicadores— serían igual de defendibles si se justifican.
     por **el dato**. Sin datos fiables de la máquina y del proceso, no hay MES que valga, ni
     mantenimiento predictivo, ni trazabilidad defendible en una auditoría. La jerarquía
     correcta es **sensorizar → integrar → analizar → decidir**.
+
+    Para el perfil de DAW, esa jerarquía se traduce en una pregunta por fase: **¿qué datos
+    captura mi aplicación, cómo los valida y a quién se los sirve?** Todo lo que no se pueda
+    responder desde ahí pertenece a otro perfil y tiene que aparecer en el plan con su
+    responsable, no como una tarea más del equipo de desarrollo.
 
 !!! note "Los datos no se sustituyen"
 

@@ -1,10 +1,31 @@
 ---
 title: "El plan de transformación digital"
-description: "Qué es un plan de transformación digital, por qué se hace y cómo debe construirse paso a paso: diagnóstico, objetivos, prioridades, hoja de ruta, ejecución y medición."
+description: "Qué es un plan de transformación digital, por qué se hace y cómo debe construirse paso a paso, aplicado al perfil de Desarrollo de Aplicaciones Web: diagnóstico, objetivos, prioridades, hoja de ruta, ejecución y medición."
 icon: material/clipboard-text-outline
 ---
 
 # El plan de transformación digital
+
+**Módulo:** Digitalización aplicada al sistema producto · Desarrollo de Aplicaciones Web (DAW)
+
+!!! abstract "El encuadre: de dónde viene este material"
+
+    El procedimiento de un plan de transformación digital es **universal**: lo aplica una
+    siderurgia, un hospital o un retailer. Lo que **no** es universal es **dónde está la
+    palanca**.
+
+    Este material está escrito para el **perfil de DAW**, y por eso en cada fase se indica **qué
+    decide el equipo de desarrollo** y qué es, en cada caso, **decisión de otro perfil**.
+    La regla es simple: **el plan se sostiene sobre el software que escribes**, y no sobre
+    el datacenter que alquila tu proveedor.
+
+    | Palanca | Qué decide el equipo de DAW | Qué decide otro perfil |
+    |---|---|---|
+    | **Producto digital** | Qué datos se capturan, dónde, cómo se validan y cómo se consultan | — |
+    | **Conectividad con la OT** | Qué gateways y protocolos se integra (OPC-UA, MQTT, REST) | Diseño de la red y la seguridad (ASIR) |
+    | **Sistema de gestión** | Qué expone el ERP y cómo se consume (API, integraciones) | El proyecto de ERP (ASIR) |
+    | **Datos** | Modelo de datos, calidad y validación de la entrada | Gobierno del dato (dirección) |
+    | **Personas** | La formación y la experiencia de uso de las herramientas | Dirección y RRHH |
 
 !!! info "Materiales de este bloque"
 
@@ -219,6 +240,43 @@ meta, plazo y responsable.
     nadie puede decir qué habría que dejar de hacer para poder cumplirla, es una declaración de
     intenciones.
 
+### 4.4 La palanca propia del perfil de DAW
+
+En una planta industrial, la mayor parte de la tecnología **ya está comprada**: los CNC, el ERP,
+los sensores. Lo que **no** está resuelto es la capa que conecta una cosa con otra, y esa capa
+**es software**. Por eso, para el perfil de DAW, el plan no empieza por elegir tecnología: empieza
+por **decidir qué datos se capturan y cómo llegan al software que escribes**.
+
+!!! tip "La jerarquía de decisiones de un plan de DAW"
+
+    ```
+    Capturar  ➜  Integrar  ➜  Validar  ➜  Presentar  ➜  Analizar
+    ```
+
+    | Palanca | Qué decides como DAW | Herramientas del ciclo | Error típico |
+    |---|---|---|---|
+    | **Capturar** | Qué datos se toman de la máquina y con qué frecuencia | Sensores, gateways, OPC-UA, MQTT | Capturarlo todo: el dato que no se usa es coste |
+    | **Integrar** | Cómo se conecta tu aplicación con el ERP y con la OT | APIs REST, webhooks, colas de mensajes | Duplicar el dato: dos fuentes de verdad |
+    | **Validar** | Qué se acepta y qué se rechaza, y dónde | Validación en cliente y en servidor, tipos, reglas | Validar sólo en el formulario: el servidor es la frontera real |
+    | **Presentar** | Cómo se ve y se usa en cada rol y dispositivo | HTML, CSS, JS, diseño responsivo, accesibilidad | Una interfaz para todos: el operario de planta y el director no son el mismo usuario |
+    | **Analizar** | Qué se extrae del histórico y con qué objetivo | SQL, agregaciones, informes, API | Analítica sobre datos que nadie captura |
+
+!!! warning "La dependencia que hunde los proyectos de DAW"
+
+    No se puede construir una aplicación sobre un modelo de datos que nadie ha definido. El orden
+    es **modelo de datos → captura → integración → interfaz**: al revés, se acaba escribiendo dos
+    veces el mismo código y acabas con dos fuentes de verdad para el mismo dato.
+
+!!! note "Qué NO es decisión de DAW"
+
+    | Decisión | Perfil que la toma |
+    |---|---|
+    | Diseño de la red de planta, segmentación OT/IT, cortafuegos | ASIR / infraestructura |
+    | Proveedor y licenciamiento del ERP | Dirección + ASIR |
+    | Modelo de negocio, precios, contrato con el cliente | Dirección / comercial |
+    | Gobierno del dato, quién puede ver qué | Dirección |
+    | **Qué datos captura la aplicación y cómo los presenta** | **DAW** |
+
 ### 4.3 Alineación con la estrategia del negocio
 
 El plan **no puede vivir al lado de la estrategia del negocio**: tiene que ser su traducción
@@ -399,12 +457,12 @@ cuatro campos:
 Un cuadro de mando de plan de transformación combina **cuatro bloques**. Es habitual olvidar el
 cuarto, y es el que más valor da:
 
-| Bloque | Pregunta | Ejemplo de indicador |
-|---|---|---|
-| **Negocio** | ¿Estamos ganando? | OEE, lead time, coste por unidad, NPS, conversión |
-| **Proceso digital** | ¿Lo estamos haciendo bien? | % de procesos digitalizados, cobertura de sensores, tasa de adopción |
-| **Tecnología** | ¿Está el sistema sano? | Disponibilidad, % de integración, deuda técnica, incidencias |
-| **Personas** | ¿Lo está adoptando la gente? | % de usuarios activos, horas de formación, tasa de rotación de clave |
+| Bloque | Pregunta | Ejemplo de indicador | Palanca DAW típica |
+|---|---|---|---|
+| **Negocio** | ¿Estamos ganando? | OEE, lead time, coste por unidad, NPS, conversión | — |
+| **Proceso digital** | ¿Lo estamos haciendo bien? | % de procesos digitalizados, cobertura de sensores, tasa de adopción | Cobertura de captura, % de datos validados |
+| **Tecnología** | ¿Está el sistema sano? | Disponibilidad, % de integración, deuda técnica, incidencias | Tasa de error de las APIs, tiempo de respuesta, cobertura de tests |
+| **Personas** | ¿Lo está adoptando la gente? | % de usuarios activos, horas de formación, tasa de rotación de clave | Adopción por rol, uso de la PWA |
 
 !!! tip "Por qué el bloque de personas va en el cuadro de mando"
 
@@ -456,14 +514,25 @@ Plan ➜ Do ➜ Check ➜ Act ➜ (y vuelta a empezar)
 | 9 | Sin gestión del cambio | Comunicación y formación desde el mes 1 |
 | 10 | Sin revisión periódica | Ciclo PDCA trimestral |
 | 11 | El plan es un documento de TI | La dirección lo firma y lo gobierna |
-| 12 | Sin registro de riesgos | Identifícalos y mítigalos antes de empezar |
+| 12 | Sin registro de riesgos | Identifícalos y mitígalos antes de empezar |
+
+### Y los errores propios del ciclo de DAW
+
+| Error | Por qué resta puntos |
+|---|---|
+| **Proponer acciones que no puede hacer un desarrollador web** | «Migrar a un datacenter propio» o «renovar el ERP» no son acciones de DAW: son de ASIR o de dirección |
+| **Confundir el software con la infraestructura** | El ERP y el servidor son del proveedor de sistemas; el 90 % de lo que decides está en el código |
+| **Medir sólo lo que da el proveedor** | El hosting y el ERP los mide otro. Tu plan tiene que medir lo tuyo: cobertura de captura, validación, integración |
+| **Escribir el plan como si fuera de «administración de sistemas»** | Hablar de RAID, DNS o Active Directory es el perfil de ASIR, no el tuyo |
+| **Dar por hecho que el dato existirá** | Si nadie define qué se captura y cómo se valida, la aplicación se queda sin insumo |
 
 ---
 
 ## 9. Resumen del procedimiento
 
 1. **Diagnostica antes de proponer.** Inventario IT/OT, mapa de procesos real, DAFO y madurez
-   digital: con datos, no con recuerdos.
+   digital: con datos, no con recuerdos. Y recuerda que **tu palanca es el software**: antes de
+   decidir qué tecnología se compra, decide qué datos se capturan y cómo llegan a tu aplicación.
 2. **Define la visión y los objetivos.** Visión a 3-5 años y objetivos medibles con línea base,
    meta y plazo, alineados con la estrategia del negocio.
 3. **Prioriza con criterio.** Matriz impacto/esfuerzo, mapa de dependencias, quick wins primero.

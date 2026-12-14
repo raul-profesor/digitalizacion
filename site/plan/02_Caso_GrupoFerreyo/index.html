@@ -1214,10 +1214,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-linea-base-de-personas-y-cultura" class="md-nav__link">
+  <a href="#23-linea-base-tecnica-del-producto-digital" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 Línea base de personas y cultura
+        2.3 Línea base técnica del producto digital
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-linea-base-de-personas-y-cultura" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 Línea base de personas y cultura
       </span>
     </span>
   </a>
@@ -1433,10 +1444,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-linea-base-de-personas-y-cultura" class="md-nav__link">
+  <a href="#23-linea-base-tecnica-del-producto-digital" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2.3 Línea base de personas y cultura
+        2.3 Línea base técnica del producto digital
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-linea-base-de-personas-y-cultura" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 Línea base de personas y cultura
       </span>
     </span>
   </a>
@@ -1585,7 +1607,7 @@ entre sí: sirven para ver cómo se razona un plan, no para ejercicios.</p>
 <hr />
 <h2 id="1-la-empresa">1. La empresa</h2>
 <p><strong>Grupo Ferreyo SL</strong> es un <strong>grupo industrial</strong> especializado en la fabricación de componentes
-metálicos para el sector delutz automoción y energies renewable. Fundada en 1998 en Vila-real
+metálicos para los sectores de <strong>automoción</strong> y <strong>energía solar</strong>. Fundada en 1998 en Vila-real
 (Castellón), tiene dos plantas y un centro de distribución.</p>
 <table>
 <thead>
@@ -1616,7 +1638,7 @@ metálicos para el sector delutz automoción y energies renewable. Fundada en 19
 <td>34 máquinas: 12 centros de mecanizado CNC, 6 prensas, 4 líneas de soldadura robotizada, 4 cabinas de tratamiento superficial, 8 líneas de montaje, 1 línea de acabado</td>
 </tr>
 <tr>
-<td><strong>Machines críticas</strong></td>
+<td><strong>Máquinas críticas</strong></td>
 <td>5 centros CNC de 5 ejes, 1 línea de soldadura robotizada (ABB IRB 6700), 1 cabina de tratamiento térmico (horno de 1.200 °C)</td>
 </tr>
 <tr>
@@ -1629,7 +1651,7 @@ metálicos para el sector delutz automoción y energies renewable. Fundada en 19
 </tr>
 <tr>
 <td><strong>Mantenimiento</strong></td>
-<td>Preventive correctivo y preventivo, gestionado en Excel. <strong>No hay histórico de fallos</strong>: se conserva la última hoja de reparación</td>
+<td>Correctivo y preventivo, gestionado en Excel. <strong>No hay histórico de fallos</strong>: se conserva la última hoja de reparación</td>
 </tr>
 <tr>
 <td><strong>Calidad</strong></td>
@@ -1640,19 +1662,43 @@ metálicos para el sector delutz automoción y energies renewable. Fundada en 19
 <td>Cada lote lleva una papeleta física. El tiempo de búsqueda del histórico de un lote es de <strong>~20 min</strong></td>
 </tr>
 <tr>
-<td><strong>Proveedor de datos</strong></td>
+<td><strong>Antecedentes</strong></td>
 <td>Se han contratado dos intentos anteriores de proyecto MES (2019 y 2022), <strong>ambos abortados</strong> por costes y falta de integración con la planta real</td>
 </tr>
 <tr>
 <td><strong>Clientes principales</strong></td>
 <td>3 clientes de automoción (el 62 % de la facturación) con requisitos de trazabilidad ISO 9001 e IATF 16949; 2 clientes de energía solar (el 24 %)</td>
 </tr>
+<tr>
+<td><strong>Producto digital propio</strong></td>
+<td><strong>Intranet de planta</strong> (aplicación web): partes de trabajo, checklist de arranque, consulta de órdenes, registro de incidencias y aviso de calidad. <strong>Es el único sistema de la empresa que usa el personal de planta a diario</strong></td>
+</tr>
+<tr>
+<td><strong>Stack del equipo de desarrollo</strong></td>
+<td>HTML, CSS y JavaScript (ES6+); React 18 para el cliente; Node.js 22 + Express para el servidor; PostgreSQL 16; Vite como empaquetador; npm; Nginx como servidor web; despliegue con GitHub Actions</td>
+</tr>
+<tr>
+<td><strong>Equipo de desarrollo</strong></td>
+<td><strong>3 personas</strong>: 2 devs fullstack y 1 diseñador. Son los únicos del perfil de DAW de la empresa</td>
+</tr>
+<tr>
+<td><strong>Despliegue</strong></td>
+<td>Una máquina virtual en un proveedor europeo: 4 vCPU, 8 GB RAM. PostgreSQL en la misma instancia. Estáticos servidos por Nginx con caché</td>
+</tr>
+<tr>
+<td><strong>Tráfico de la intranet</strong></td>
+<td>1.900 usuarios/mes · 14.000 páginas vistas/mes · 240 usuarios concurrentes en el pico de cambio de turno</td>
+</tr>
+<tr>
+<td><strong>Dependencias de producción</strong></td>
+<td>187 paquetes npm (<code>npm ls --prod</code>)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="contexto-sectorial">Contexto sectorial</h3>
 <p>El sector del componente metálico para automoción vive bajo una <strong>presión de coste extrema</strong>: los
 clientes envían cada año su <em>quotation</em> con reducciones de precio del 3-5 % anual, y los márgenes se
-han reducido un 41 % en los últimos cinco años. Al mismo tiempo, la<em>IATF 16949</em> y la presión de
+han reducido un 41 % en los últimos cinco años. Al mismo tiempo, la <em>IATF 16949</em> y la presión de
 clientes como <em>Tier-1</em> exigen <strong>trazabilidad completa y medición digital del proceso</strong>.</p>
 <hr />
 <h2 id="2-datos-de-partida-para-el-plan">2. Datos de partida para el plan</h2>
@@ -1787,7 +1833,141 @@ de aquí, no sustituirlos.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="23-linea-base-de-personas-y-cultura">2.3 Línea base de personas y cultura</h3>
+<h3 id="23-linea-base-tecnica-del-producto-digital">2.3 Línea base técnica del producto digital</h3>
+<p>Esta es la <strong>línea base del software</strong>, que es la parte del sistema que el equipo de desarrollo
+controla. Todo lo que aparece en esta tabla es medible con herramientas del ciclo.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Entorno cliente</label><label for="__tabbed_1_2">Entorno servidor</label><label for="__tabbed_1_3">Despliegue</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+<th>Cómo se ha medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Peso medio de la página de inicio</strong></td>
+<td><strong>3,4 MB</strong></td>
+<td>Lighthouse 12.4, Chrome 130, perfil <em>Mobile</em> (Moto G Power), 5 ejecuciones, mediana del campo <em>Total Byte Weight</em></td>
+</tr>
+<tr>
+<td><strong>Peso medio de la parte de trabajo</strong></td>
+<td><strong>5,1 MB</strong></td>
+<td>Ídem, sobre 10 partes de trabajo representativas</td>
+</tr>
+<tr>
+<td><strong>Peso del bundle JavaScript</strong></td>
+<td><strong>712 KB</strong></td>
+<td><code>npm run build --stats</code> (1 <em>entry</em> principal, sin <em>code splitting</em>)</td>
+</tr>
+<tr>
+<td><strong>Peticiones HTTP por carga</strong></td>
+<td><strong>118</strong></td>
+<td>DevTools, pestaña Network</td>
+</tr>
+<tr>
+<td><strong>Core Web Vitals</strong></td>
+<td>LCP <strong>4,4 s</strong> · CLS 0,21 · INP 260 ms</td>
+<td>Lighthouse 12.4, perfil <em>Mobile</em></td>
+</tr>
+<tr>
+<td><strong>Lighthouse</strong></td>
+<td>Rendimiento 38 · Accesibilidad 54 · Buenas prácticas 66</td>
+<td>Lighthouse 12.4, perfil <em>Mobile</em></td>
+</tr>
+<tr>
+<td><strong>Imágenes</strong></td>
+<td>640 ficheros, media <strong>240 KB</strong>, en PNG y JPEG sin comprimir</td>
+<td>Inventario de los estáticos servidos</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+<th>Cómo se ha medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consultas a PostgreSQL por parte de trabajo</strong></td>
+<td><strong>27</strong></td>
+<td>Registro de consultas (<code>pg_stat_statements</code>)</td>
+</tr>
+<tr>
+<td><strong>Consultas a la API del ERP</strong></td>
+<td><strong>9 por parte de trabajo</strong>, sin caché</td>
+<td>Registro del cliente HTTP</td>
+</tr>
+<tr>
+<td><strong>Tiempo de respuesta del servidor (p95)</strong></td>
+<td><strong>1.840 ms</strong></td>
+<td>Carga sintética sobre el endpoint de partes de trabajo</td>
+</tr>
+<tr>
+<td><strong>Validación de entrada</strong></td>
+<td><strong>Sólo en el cliente</strong>: el servidor acepta cualquier JSON</td>
+<td>Revisión de código de los 4 endpoints de escritura</td>
+</tr>
+<tr>
+<td><strong>API del ERP</strong></td>
+<td>No expone endpoints: <strong>se consulta por ODBC desde el servidor</strong></td>
+<td>Documentación del proveedor</td>
+</tr>
+<tr>
+<td><strong>Caché de aplicación</strong></td>
+<td><strong>Ninguna</strong>: cada parte de trabajo reconsulta el ERP</td>
+<td>Revisión de código</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+<th>Cómo se ha medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tiempo de <em>build</em></strong></td>
+<td>4 min 20 s</td>
+<td>GitHub Actions, historial de los 30 últimos despliegues</td>
+</tr>
+<tr>
+<td><strong>Despliegues al mes</strong></td>
+<td>34</td>
+<td>Historial de GitHub Actions</td>
+</tr>
+<tr>
+<td><strong>Cobertura de tests</strong></td>
+<td><strong>12 %</strong></td>
+<td><code>nyc report</code> sobre la suite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El dato que reencuadra todo el caso</p>
+<p>El <strong>servidor acepta cualquier JSON sin validar</strong>. Es decir: <strong>la frontera de confianza de la
+aplicación está mal puesta</strong>. La intranet se usa en el taller, con tablets compartidos
+conectados a la red de fábrica, y cualquiera que alcance el servidor puede escribir una parte
+de trabajo falsificada. Este no es un problema de OT ni de hardware: <strong>es un error de
+validación en el servidor</strong>, y es exactamente del perfil de DAW.</p>
+</div>
+<h3 id="24-linea-base-de-personas-y-cultura">2.4 Línea base de personas y cultura</h3>
 <table>
 <thead>
 <tr>
@@ -1824,7 +2004,7 @@ de aquí, no sustituirlos.</p>
 </tr>
 <tr>
 <td><strong>Champions identificados</strong></td>
-<td><strong>1</strong> (jefe de mantenimiento, Sunshine voluntaría)</td>
+<td><strong>1</strong> (jefe de mantenimiento, voluntario)</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -1873,7 +2053,7 @@ impresiones: están medidos y localizados.</strong></p>
 <p class="admonition-title">El antecedente que condiciona todo</p>
 <p>Los <strong>dos intentos anteriores de MES (2019 y 2022) se abortaron</strong>. Los motivos están
 documentados: presupuesto de 480.000 € que se disparó al 1,6 M€ por las personalizaciones
-por cliente, y ninguna integración real con la planta porque seGuireon por <strong>estado de la
+por cliente, y ninguna integración real con la planta porque se guiaron por el <strong>estado de la
 máquina</strong> y no por el estado de la pieza. <strong>Cualquier plan que no responda a por qué fallaron
 esos dos proyectos está condenado a repetirlos.</strong></p>
 </div>
@@ -1963,6 +2143,7 @@ a la vez acaba sin foco.</p>
 <th>Ámbito</th>
 <th>Qué decide el equipo</th>
 <th>Palanca técnica</th>
+<th>¿Es decisión de DAW?</th>
 </tr>
 </thead>
 <tbody>
@@ -1971,30 +2152,35 @@ a la vez acaba sin foco.</p>
 <td><strong>Datos y conectividad de planta (IT/OT)</strong></td>
 <td>Si conviene invertir en instrumentar las 28 máquinas sin datos y en una red preparada: sin datos reales no hay ni MES, ni mantenimiento predictivo, ni trazabilidad</td>
 <td>Sensores y gateways, protocolos abiertos (OPC-UA, MQTT), red segmentada con QoS</td>
+<td><strong>Parcial</strong>: el <em>gateway</em> y el modelo de datos, sí; la red, no</td>
 </tr>
 <tr>
 <td>B</td>
-<td><strong>Trazabilidad y calidad</strong></td>
-<td>Si el proyecto debe incluir la trazabilidad real del proceso (parámetros, operario, máquina) que exige la IATF 16949, o si se pospone y se vive con el papel</td>
-<td>Registro de parámetros en proceso, identificación de lote automática, conexión con la SQE</td>
+<td><strong>Validación e integridad del producto digital</strong></td>
+<td>Si la intranet de planta debe dejar de aceptar cualquier JSON y pasar a validar en el servidor, con autenticación por rol y registro de auditoría de quién firma cada parte de trabajo</td>
+<td>Validación en servidor, esquemas y tipos, sesiones, control de acceso, registro de auditoría</td>
+<td><strong>Sí, íntegramente</strong></td>
 </tr>
 <tr>
 <td>C</td>
-<td><strong>Mantenimiento predictivo</strong></td>
-<td>Si merece la penaDotar a mantenimiento con histórico de fallos y modelos de predicción sobre los 5 CNC críticos, en lugar de seguir con el mantenimiento correctivo y la hoja Excel</td>
-<td>Registro de fallos, sensores de vibración y temperatura, gemelo digital del activo crítico</td>
+<td><strong>Rendimiento y peso del producto digital</strong></td>
+<td>Si se acepta que el operario de turno no puede hacer su parte de trabajo con un LCP de 4,4 s en la red de planta, y qué parte del peso se elimina: imágenes, JavaScript o peticiones a la API</td>
+<td>Compresión de imágenes, <code>srcset</code>, carga diferida, <em>code splitting</em>, caché de servidor, consulta única a la base de datos</td>
+<td><strong>Sí, íntegramente</strong></td>
 </tr>
 <tr>
 <td>D</td>
-<td><strong>Modelo de negocio y servicios</strong></td>
-<td>Si conviene ir más allá de fabricar componentes: vender la capacidad instalada del cliente (disponibilidad, calidad) como un servicio con SLA</td>
-<td>Sensorización del producto en uso, contratos de servicio, analítica de cumplimiento</td>
+<td><strong>Integración con el ERP y con la OT</strong></td>
+<td>Si se integra el ERP por API en lugar de por ODBC, y de dónde sale el dato de máquina: gateway propio o servicio de un proveedor de IIoT</td>
+<td>Cliente HTTP, API REST, <em>webhooks</em>, cola de mensajes, modelo de datos unificado</td>
+<td><strong>Sí</strong>: es diseño de integración</td>
 </tr>
 <tr>
 <td>E</td>
-<td><strong>Personas y cultura digital</strong></td>
-<td>Si la formación y la gestión del cambio son un frente propio con presupuesto y calendario, o si se tratan como un coste accesorio del proyecto técnico</td>
-<td>Formación por rol, champion interno por turno, rituales de datos</td>
+<td><strong>Datos y analítica de planta</strong></td>
+<td>Si merece la pena registrar el histórico de fallos para alimentar el mantenimiento predictivo de los 5 CNC críticos, en lugar de seguir con el mantenimiento correctivo y la hoja Excel</td>
+<td>Modelo de datos de eventos, sensores de vibración y temperatura, gemelo digital del activo crítico</td>
+<td><strong>Sí</strong> para el modelo de datos y la aplicación; los sensores, no</td>
 </tr>
 </tbody>
 </table>
@@ -2006,14 +2192,23 @@ a la vez acaba sin foco.</p>
    cinco objetivos no es un plan: es una lista de deseos.</p>
 </li>
 <li>
-<p><strong>¿Qué partes van juntas?</strong> Los frentes A, B y C <strong>dependen de la misma infraestructura de
-   datos</strong>. Resolverlos juntos sale mucho más barato que tres proyectos separados que
-   compran tres veces los mismos sensores.</p>
+<p><strong>¿Qué partes van juntas?</strong> Los frentes B, C y D <strong>tocan la misma aplicación</strong>: si se
+   van a tocar, conviene tocarlos en la misma fase en lugar de abrir tres proyectos
+   sucesivos sobre el mismo código.</p>
 </li>
 <li>
 <p><strong>¿Qué se deja fuera y por qué?</strong> Un plan que no dice qué deja fuera no ha decidido nada.</p>
 </li>
 </ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El filtro que decide qué puede hacer este equipo</p>
+<p>De los cinco frentes, <strong>tres son de DAW</strong> (B, C y D), uno es compartido (A) y el de personas
+y cultura es de dirección, no del equipo técnico. Un plan que incluyera los cinco, con el
+equipo de desarrollo como único responsable, <strong>sería inviable</strong>: el equipo no puede segmentar
+una red ni decidir la política de formación.</p>
+<p>La pregunta útil no es «¿qué frentes elegimos?», sino <strong>«¿qué parte de cada frente nos
+corresponde?»</strong>.</p>
 </div>
 <hr />
 <h2 id="6-datos-de-referencia-para-el-calculo">6. Datos de referencia para el cálculo</h2>
@@ -2078,7 +2273,7 @@ quedarían así:</p>
 <tbody>
 <tr>
 <td><strong>1 · Diagnóstico y visión</strong></td>
-<td>Qué frente de los cinco se aborda, en qué nivel de madurez digital está la empresa, qué visión a 3 años se propone y qué objetivos medibles se fijan con su línea base</td>
+<td>Qué frente de los cinco se aborda y <strong>qué parte corresponde al equipo de DAW</strong>, en qué nivel de madurez digital está la empresa, qué visión a 3 años se propone y qué objetivos medibles se fijan con su línea base</td>
 </tr>
 <tr>
 <td><strong>2 · Priorización y hoja de ruta</strong></td>
@@ -2103,6 +2298,10 @@ indicadores— serían igual de defendibles si se justifican.</p>
 por <strong>el dato</strong>. Sin datos fiables de la máquina y del proceso, no hay MES que valga, ni
 mantenimiento predictivo, ni trazabilidad defendible en una auditoría. La jerarquía
 correcta es <strong>sensorizar → integrar → analizar → decidir</strong>.</p>
+<p>Para el perfil de DAW, esa jerarquía se traduce en una pregunta por fase: <strong>¿qué datos
+captura mi aplicación, cómo los valida y a quién se los sirve?</strong> Todo lo que no se pueda
+responder desde ahí pertenece a otro perfil y tiene que aparecer en el plan con su
+responsable, no como una tarea más del equipo de desarrollo.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Los datos no se sustituyen</p>

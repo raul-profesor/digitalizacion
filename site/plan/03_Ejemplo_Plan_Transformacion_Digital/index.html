@@ -1273,9 +1273,10 @@ razona</strong>, no qué hay que escribir.</p>
 <h2 id="11-diagnostico-inicial">1.1 Diagnóstico inicial</h2>
 <div class="admonition note">
 <p class="admonition-title">Decisión que se toma aquí</p>
-<p>Se aborda el frente <strong>A (datos y conectividad)</strong>, que es <strong>la condición de posibilidad</strong> de
-todo lo demás, y se deja el frente D (modelo de servicios) fuera por no ser maduro todavía
-para la organización. La razón está al final de la fase.</p>
+<p>Se abordan los frentes <strong>B (validación e integridad)</strong>, <strong>C (rendimiento)</strong> y <strong>D
+(integración)</strong>, que son los tres que corresponden al equipo de DAW. Del frente <strong>A</strong> se
+asume la parte que le toca al desarrollo (el modelo de datos y el <em>gateway</em>), y la parte de
+red se escala a dirección. La razón está al final de la fase.</p>
 </div>
 <h3 id="a-inventario-de-sistemas-it-y-ot">a) Inventario de sistemas IT y OT</h3>
 <table>
@@ -1359,7 +1360,55 @@ arroja un resultado que no aparece en ningún procedimiento escrito:</p>
 <p>El 43 % del lead time <strong>no es ejecución</strong>: es <strong>espera por información y por planificadora</strong>.
 Ni una máquina más rápida ni un sensor lo arregla. Lo que lo arregla es <strong>tener el dato de
 producción en tiempo real y que la planificadora se actualice sola</strong>. Esto refuerza la
-decisión desensorizar y lo convierte en el <strong>problema central</strong>, no en uno más.</p>
+decisión de sensorizar y lo convierte en el <strong>problema central</strong>, no en uno más.</p>
+</div>
+<h3 id="b-bis-diagnostico-del-producto-digital">b bis) Diagnóstico del producto digital</h3>
+<p>Este es el diagnóstico <strong>del lado de DAW</strong>, y es el que ordena el plan. El inventario de sistemas
+dice qué hay; este dice <strong>qué está mal en el software que controlamos</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Capa de la jerarquía</th>
+<th>Estado medido</th>
+<th>Qué falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capturar</strong></td>
+<td>28 de 34 máquinas sin sensorizar. Los 6 sensores existentes sólo cuentan piezas</td>
+<td>No hay dato de máquina más allá del contador. Sin estado, no hay parada</td>
+</tr>
+<tr>
+<td><strong>Integrar</strong></td>
+<td>ERP por ODBC, 9 consultas por parte de trabajo, <strong>sin caché</strong></td>
+<td>Cada parte reconsulta el ERP: 9 idas y vueltas por parte</td>
+</tr>
+<tr>
+<td><strong>Validar</strong></td>
+<td><strong>Sólo en el cliente</strong>. El servidor acepta cualquier JSON</td>
+<td><strong>La frontera de confianza está mal puesta</strong>: cualquiera que llegue al servidor puede escribir una parte de trabajo falsificada</td>
+</tr>
+<tr>
+<td><strong>Presentar</strong></td>
+<td>3,4 MB de inicio, 5,1 MB en la parte de trabajo, LCP 4,4 s, 118 peticiones</td>
+<td>En la red de planta, con tablets, <strong>el operario no puede trabajar</strong>: la parte tarda 4,4 s en aparecer</td>
+</tr>
+<tr>
+<td><strong>Analizar</strong></td>
+<td>Cobertura de tests del 12 %. Sin histórico de eventos</td>
+<td>No se puede saber qué falla ni cuándo</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition abstract">
+<p class="admonition-title">El diagnóstico en una frase</p>
+<p><strong>La intranet de planta funciona, pero no es de fiar y no es usable.</strong> Es el único sistema que
+el personal de planta abre cada día, y en un turno con prisa, con LCP de 4,4 s y sin validación
+en el servidor, se evita.</p>
+<p>Los dos problemas son <strong>enteramente de DAW</strong>: no hacen falta sensores nuevos para resolverlos.
+Uno se arregla con esquemas y validación en el servidor; el otro, con compresión de imágenes,
+<em>code splitting</em> y caché.</p>
 </div>
 <h3 id="c-dafo">c) DAFO</h3>
 <table>
@@ -1462,62 +1511,64 @@ dejar de decidir la producción con la hoja Excel del turno anterior.</p>
 <tbody>
 <tr>
 <td><strong>O1</strong></td>
-<td>Digitalizar los datos de producción de la línea 1 para que su OEE se pueda calcular <strong>en tiempo real y sin intervención manual</strong></td>
-<td>Desviación entre el OEE calculado automáticamente y el declarado por producción</td>
-<td><strong>13 pts</strong> (61 % real frente a 74 % declarado)</td>
-<td>Desviación <strong>≤ 2 puntos</strong></td>
-<td><strong>9 meses</strong></td>
+<td><strong>Validar en el servidor</strong> toda la entrada de datos de la intranet de planta, con esquemas de tipos, control de acceso por rol y registro de auditoría de quién firma cada parte de trabajo</td>
+<td>% de endpoints de escritura con validación en servidor y registro de auditoría</td>
+<td><strong>0 %</strong> (validación sólo en el cliente)</td>
+<td><strong>100 %</strong></td>
+<td><strong>6 meses</strong></td>
 </tr>
 <tr>
 <td><strong>O2</strong></td>
-<td>Registrar <strong>todas</strong> las paradas de la línea 1, incluidas las microparadas de menos de 5 min</td>
-<td>% de paro registrado sobre el downtime no planificado</td>
-<td><strong>66 %</strong> (1.386 h registradas de 2.100 h)</td>
-<td><strong>≥ 98 %</strong></td>
-<td><strong>9 meses</strong></td>
+<td>Reducir el peso y el tiempo de carga de la <strong>parte de trabajo</strong> para que sea utilizable en la red de planta y en las tablets del taller</td>
+<td>LCP de la parte de trabajo (móvil, red de planta)</td>
+<td><strong>4,4 s</strong></td>
+<td><strong>≤ 2,0 s</strong></td>
+<td><strong>6 meses</strong></td>
 </tr>
 <tr>
 <td><strong>O3</strong></td>
-<td>Reducir el downtime no planificado de la línea 1 mediante el histórico de fallos y la alerta predictiva en los 5 CNC críticos</td>
-<td>h/año de downtime no planificado</td>
-<td><strong>2.100 h/año</strong></td>
-<td><strong>≤ 1.450 h/año</strong> (−31 %)</td>
-<td><strong>15 meses</strong></td>
+<td>Eliminar las consultas repetidas al ERP y al servidor en cada parte de trabajo, concentrando la lectura en <strong>una consulta por parte</strong></td>
+<td>Consultas a PostgreSQL por parte de trabajo</td>
+<td><strong>27</strong></td>
+<td><strong>≤ 8</strong></td>
+<td><strong>9 meses</strong></td>
 </tr>
 <tr>
 <td><strong>O4</strong></td>
-<td>Alcanzar la <strong>trazabilidad completa de lote</strong>: máquina, operario, parámetros de proceso y motivo de rechazo</td>
-<td>% de lotes con trazabilidad completa</td>
-<td><strong>0 %</strong> (solo papel, sin parámetros)</td>
-<td><strong>100 %</strong></td>
+<td>Registrar <strong>todas</strong> las paradas de la línea 1, incluidas las microparadas de menos de 5 min, capturando el dato de máquina vía <em>gateway</em></td>
+<td>% de paro registrado sobre el downtime no planificado</td>
+<td><strong>66 %</strong> (1.386 h registradas de 2.100 h)</td>
+<td><strong>≥ 98 %</strong></td>
 <td><strong>12 meses</strong></td>
 </tr>
 <tr>
 <td><strong>O5</strong></td>
-<td>Cerrar las <strong>3 no conformidades mayores</strong> de IATF 16949</td>
-<td>Nº de no conformidades mayores abiertas</td>
-<td><strong>3</strong></td>
-<td><strong>0</strong></td>
+<td>Alcanzar la <strong>trazabilidad completa de lote</strong> en la aplicación: máquina, operario, parámetros de proceso y motivo de rechazo, y cerrar las <strong>3 no conformidades mayores</strong> de IATF 16949</td>
+<td>% de lotes con trazabilidad completa en el sistema</td>
+<td><strong>0 %</strong> (solo papel, sin parámetros)</td>
+<td><strong>100 %</strong></td>
 <td><strong>12 meses</strong></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Los objetivos se derivan de los problemas, no al revés</p>
-<p>Cada objetivo ataca un problema distinto de la sección 1.1, y cada uno tiene su propio KPI
-con línea base medida. <strong>O1 y O2 atacan el mismo problema (medición)</strong>, pero miden cosas
-distintas: O1 mide la <strong>fidelidad</strong> del dato y O2 la <strong>cobertura</strong> de la captura. Si O2 no se
-cumpliera, O1 daría un OEE igualmente «coherente» pero incompleto: por eso son dos objetivos
-y no uno.</p>
+<p class="admonition-title">Todos los objetivos son ejecutables por el equipo de DAW</p>
+<p>Cada objetivo se sostiene sobre una decisión que el equipo de desarrollo toma: <strong>qué se valida</strong>
+(O1), <strong>cuánto se envía y cuánto tarda</strong> (O2), <strong>cuántas veces se pregunta al servidor</strong> (O3),
+<strong>qué datos se capturan de la máquina y cómo llegan</strong> (O4) y <strong>qué se guarda de cada lote</strong>
+(O5).</p>
+<p>Los dos que no lo son —<strong>segmentar la red</strong> y <strong>comprar sensores</strong>— aparecen en el plan con su
+responsable, pero no como objetivos del equipo de desarrollo. Un plan de DAW que incluye
+objetivos que el perfil no puede ejecutar es un plan que se queda a medias.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">O1 no es un objetivo de mejora del OEE: es de corrección</p>
-<p>Cuando el sistema mida bien, el OEE que saldrá será <strong>61 %, no 74 %</strong>. El OEE va a <strong>bajar</strong>
-en el papel, y eso no es un fracaso: es el objetivo. O1 no promete un OEE más alto, promete
-un OEE <strong>fiable</strong>.</p>
-<p>El OEE mejora por la vía de O2 y O3 (más paradas registradas y menos paradas no planificadas),
-no por la de O1. Confundir las dos cosas es exactamente el error que hizo que la dirección
-creyera que la planta iba al 74 %.</p>
+<div class="admonition tip">
+<p class="admonition-title">Por qué O1 va primero, y no es una casualidad</p>
+<p><strong>O1 es el único objetivo que protege a la empresa de un daño ya existente</strong>: hoy cualquiera
+que alcance el servidor puede escribir una parte de trabajo falsificada, y eso es un problema
+de trazabilidad y de auditoría, no de rendimiento. Los demás objetivos <em>mejoran</em>; O1
+<em>corta un riesgo</em>.</p>
+<p>Por eso es un <strong>quick win</strong> del bloque de validación, y por eso va en el primer trimestre,
+aunque el impacto en negocio no sea el más alto de los cinco.</p>
 </div>
 <h3 id="alineacion-con-la-estrategia-del-negocio">Alineación con la estrategia del negocio</h3>
 <table>
@@ -1530,29 +1581,28 @@ creyera que la planta iba al 74 %.</p>
 <tbody>
 <tr>
 <td>Reducir el coste de calidad para absorber la caída de precio del 3-5 % anual</td>
-<td>O3, O4</td>
-</tr>
-<tr>
-<td>Mantener la certificación IATF 16949 y poder facturar a clientes Tier-1</td>
 <td>O4, O5</td>
 </tr>
 <tr>
-<td>Competir por plazo y flexibilidad ante pedidos de energía solar</td>
+<td>Mantener la certificación IATF 16949 y poder factar a clientes Tier-1</td>
+<td>O1, O5</td>
+</tr>
+<tr>
+<td>Conseguir que el personal de planta use el sistema en lugar de la papeleta</td>
 <td>O1, O2</td>
 </tr>
 <tr>
 <td>Reducir el coste de las paradas no planificadas</td>
-<td>O3</td>
+<td>O4</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">La prueba de alineación</p>
 <p><strong>Cada objetivo del plan sostiene al menos un objetivo estratégico, y cada objetivo
-estratégico tiene al menos una iniciativa detrás.</strong> No hay objetivos del plan "de sobra" y no
-hay objetivos estratégicos "sin cubrir".</p>
+estratégico tiene al menos una iniciativa detrás.</strong> No hay objetivos del plan «de sobra» y no
+hay objetivos estratégicos «sin cubrir».</p>
 </div>
-<hr />
 <h1 id="fase-2-priorizacion-y-hoja-de-ruta">FASE 2 · Priorización y hoja de ruta</h1>
 <h2 id="21-priorizacion-de-iniciativas">2.1 Priorización de iniciativas</h2>
 <h3 id="matriz-impacto-esfuerzo">Matriz impacto / esfuerzo</h3>
@@ -1567,30 +1617,32 @@ hay objetivos estratégicos "sin cubrir".</p>
 <tbody>
 <tr>
 <td><strong>Impacto alto</strong></td>
-<td><strong>Quick wins</strong> · I1 (reloj de producción con códigos QR), I2 (alertas de parada), I3 (segmentar red y QoS)</td>
-<td><strong>Proyectos estratégicos</strong> · I4 (sensores + gateways en 28 máquinas), I5 (MES sobre la línea 1), I6 (gemelo digital del CNC crítico)</td>
+<td><strong>Quick wins</strong> · I1 (validación en servidor + auditoría), I2 (imágenes y <em>code splitting</em>), I3 (caché y consulta única a PostgreSQL)</td>
+<td><strong>Proyectos estratégicos</strong> · I4 (gateway y captura de máquina), I5 (integración con el ERP por API), I6 (gemelo digital del CNC crítico)</td>
 </tr>
 <tr>
 <td><strong>Impacto bajo</strong></td>
-<td>· I7 (cuadro de mando de OEE en el panel de planta)</td>
+<td>· I7 (cuadro de mando en la intranet)</td>
 <td><strong>Fuera de alcance</strong> · I8 (analítica de proveedores), I9 (gemelo digital de toda la planta)</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition tip">
+<p class="admonition-title">Las tres acciones que decide el equipo de DAW</p>
+<p>De las nueve iniciativas, <strong>tres son enteramente de desarrollo</strong> y son además los tres <em>quick
+wins</em>: <strong>validar en el servidor</strong> (I1), <strong>aligerar el cliente</strong> (I2) y <strong>reducir las consultas</strong>
+(I3). Las tres atacan, por este orden, un daño existente (seguridad), una barrera de uso
+(rendimiento) y un coste de infraestructura (consultas).</p>
+<p>Ninguna requiere comprar nada, y por eso pueden empezar en el mes 1.</p>
+</div>
 <h3 id="mapa-de-dependencias">Mapa de dependencias</h3>
 <p>Este mapa es <strong>la razón por la que el orden importa</strong> y por la que los dos proyectos anteriores
 fracasaron:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>I3 (red y QoS)
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>      │
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>      ▼
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>I4 (sensores + gateways) ──► I5 (MES línea 1) ──► I7 (cuadro de mando)
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>      │                              │
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>      │                              ▼
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>      │                         I8 (analítica de proveedores)  [fase 2]
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      ▼
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>I6 (gemelo digital CNC) ──► I2 (alertas predictivas)
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      ▲
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>I1 (códigos QR) ──────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>I1 (validación) ──┬─► I5 (integración ERP por API) ──► I8 (analítica)  [fase 2]
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                   │
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>I2 (peso y LCP) ──┼─► I3 (caché y consultas) ─────────► I7 (cuadro de mando)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                   │
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>I4 (gateway) ─────┴─► I6 (gemelo digital CNC) ───────► O4 (paradas registradas)
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">La dependencia que se saltaron los proyectos anteriores</p>
@@ -1598,6 +1650,8 @@ fracasaron:</p>
 Sin I4, I5 no tiene insumo. En este plan, <strong>I4 es anterior a I5</strong> y no se puede invertir el
 orden. Saltarse esta dependencia es exactamente lo que produjo un presupuesto de 1,6 M€ para
 un sistema que no se integraba con la planta.</p>
+<p>La diferencia con este plan es que <strong>I1, I2 e I3 no dependen de nada</strong>: son trabajo sobre el
+código que ya existe. Por eso son los <em>quick wins</em> y por eso pueden empezar de inmediato.</p>
 </div>
 <h3 id="justificacion-de-las-exclusiones">Justificación de las exclusiones</h3>
 <table>
@@ -1618,21 +1672,25 @@ un sistema que no se integraba con la planta.</p>
 </tr>
 <tr>
 <td><strong>Front D · Modelo de servicios (servitización)</strong></td>
-<td>No es un problema de datos sino de modelo de negocio y comercial. No hay en la empresa ninguna estructura comercial preparada para vender capacidad instalada. Se aborda en un plan posterior</td>
+<td>No es un problema de software ni de datos: es de modelo de negocio y comercial. No hay en la empresa ninguna estructura comercial preparada para vender capacidad instalada. Se aborda en un plan posterior</td>
 </tr>
 <tr>
-<td><strong>Front E · Personas</strong> como iniciativa aislada</td>
-<td>No se excluye: <strong>se integra como parte de las iniciativas</strong> (formación dentro de I4 e I5), porque una formación separada del proyecto es formación que se olvida</td>
+<td><strong>Segmentación de la red OT/IT</strong></td>
+<td><strong>Es decisión de ASIR y de dirección</strong>, no de DAW. Aparece en el plan con su responsable, pero <strong>no es un objetivo del equipo de desarrollo</strong>. Sacarlo del alcance del equipo no significa negarlo: significa que tiene que ir en otro plan, con su presupuesto</td>
+</tr>
+<tr>
+<td><strong>Formación como iniciativa aislada</strong></td>
+<td>No se excluye: <strong>se integra dentro de cada hito</strong> (formación dentro de I1, I2 e I4), porque una formación separada del proyecto es formación que se olvida</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">La coherencia con el caso</p>
-<p>El <a href="../02_Caso_GrupoFerreyo/">caso</a> planteaba <strong>cinco frentes</strong>. En este plan entran el <strong>A</strong>
-(datos y conectividad) y el <strong>C</strong> (mantenimiento predictivo), de forma <strong>integrada</strong> porque
-comparten la misma infraestructura de captura. El <strong>B</strong> (trazabilidad) entra como
-<strong>consecuencia</strong> del A: no tiene sentido un proyecto de trazabilidad sin datos de proceso.
-El <strong>D</strong> y el <strong>E</strong> quedan fuera o se integran, como se explica arriba.</p>
+<p>El <a href="../02_Caso_GrupoFerreyo/">caso</a> planteaba <strong>cinco frentes</strong>. En este plan entran el <strong>B</strong>
+(validación), el <strong>C</strong> (rendimiento) y el <strong>D</strong> (integración), que son los tres del perfil de
+DAW. El <strong>A</strong> se asume sólo en su parte de software (el <em>gateway</em> y el modelo de datos) y el
+resto se escala a dirección. El frente de <strong>personas y cultura</strong> se integra dentro de los
+hitos, como se explica arriba.</p>
 </div>
 <h2 id="22-hoja-de-ruta">2.2 Hoja de ruta</h2>
 <table>
@@ -1648,14 +1706,14 @@ El <strong>D</strong> y el <strong>E</strong> quedan fuera o se integran, como s
 <tr>
 <td><strong>Corto plazo</strong></td>
 <td>0-6 meses</td>
-<td>H1 · Red segura y priorizada. H2 · Códigos QR en la línea 1. H3 · Relojes y alertas de parada</td>
-<td>I3, I1, I2</td>
+<td>H1 · Validación en servidor y auditoría. H2 · Peso y LCP de la parte de trabajo. H3 · Consulta única y caché</td>
+<td>I1, I2, I3</td>
 </tr>
 <tr>
 <td><strong>Medio plazo</strong></td>
 <td>6-18 meses</td>
-<td>H4 · Sensorización de las 28 máquinas. H5 · MES en producción. H6 · Gemelo digital del CNC crítico. H7 · Trazabilidad completa</td>
-<td>I4, I5, I6, I7</td>
+<td>H4 · <em>Gateway</em> y captura de máquina. H5 · Integración del ERP por API. H6 · Gemelo digital del CNC crítico. H7 · Trazabilidad completa</td>
+<td>I4, I5, I6</td>
 </tr>
 <tr>
 <td><strong>Largo plazo</strong></td>
@@ -1684,52 +1742,52 @@ plazo, que es donde fallan los planes que sólo cuentan el principio y el final.
 <tbody>
 <tr>
 <td><strong>H1</strong></td>
-<td>Red planta-oficina segmentada, QoS configurado, informe de ciberseguridad sin riesgo alto</td>
-<td>2 semanas de 1 sysadmin + 40 h de un contractor de redes</td>
-<td>Sysadmin</td>
+<td><strong>Validación en servidor</strong> en los 4 endpoints de escritura, con registro de auditoría y control de acceso por rol. <strong>Cobertura de tests del 12 % al 60 %</strong></td>
+<td>60 h de desarrollo, 20 h de tests</td>
+<td>Dev fullstack</td>
 <td>—</td>
 </tr>
 <tr>
 <td><strong>H2</strong></td>
-<td>100 % de las piezas de la línea 1 identificadas por código QR en cada operación</td>
-<td>1 dispositivo móvil por turno, etiquetas, 3 h de formación por turno</td>
-<td>Jefe de producción</td>
-<td>H1</td>
+<td>Imágenes en WebP con <code>srcset</code>, carga diferida y <em>code splitting</em>. <strong>LCP de la parte de trabajo ≤ 2,0 s</strong> y peso ≤ 1,8 MB</td>
+<td>40 h de desarrollo, 4 h de formación por turno</td>
+<td>Dev frontend</td>
+<td>—</td>
 </tr>
 <tr>
 <td><strong>H3</strong></td>
-<td>Cuadro de OEE de la línea 1 funcionando en el panel de planta, con datos en tiempo real</td>
-<td>1 profesional de datos, licencia, 40 h de desarrollo</td>
-<td>Analista de datos</td>
-<td>H1, H2</td>
+<td><strong>Una consulta</strong> a PostgreSQL por parte de trabajo, caché de servidor y cliente HTTP al ERP con deduplicación</td>
+<td>35 h de desarrollo</td>
+<td>Dev backend</td>
+<td>H2</td>
 </tr>
 <tr>
 <td><strong>H4</strong></td>
-<td>28 máquinas instrumentadas, 98 % de las paradas registradas</td>
-<td>34 sensores, 6 gateways, 180 h de instalación</td>
-<td>Responsable de OT</td>
-<td>H1</td>
+<td><em>Gateway</em> industrial que traduce el protocolo de los CNC a OPC-UA y publica el estado por MQTT. <strong>98 % de las paradas registradas</strong></td>
+<td>6 gateways, 180 h de instalación, 40 h de desarrollo del <em>subscriptor</em></td>
+<td>Responsable de OT + dev backend</td>
+<td>H3</td>
 </tr>
 <tr>
 <td><strong>H5</strong></td>
-<td>MES en producción en la línea 1, con integración real con el ERP</td>
-<td>Licencia MES, 320 h de integración, 120 h de formación</td>
-<td>PMO + Proveedor</td>
-<td>H4</td>
+<td>Integración del ERP por <strong>API REST</strong> en lugar de ODBC, con modelo de datos unificado y <em>webhooks</em></td>
+<td>120 h de desarrollo, 60 h con el proveedor del ERP</td>
+<td>Dev backend + proveedor</td>
+<td>H1, H3</td>
 </tr>
 <tr>
 <td><strong>H6</strong></td>
 <td>Gemelo digital del CNC de 5 ejes con modelo de fallo y alerta predictiva</td>
-<td>Modelo, 90 h de data science, 6 meses de histórico</td>
-<td>Data scientist (externo)</td>
+<td>90 h de <em>data science</em>, 6 meses de histórico</td>
+<td><em>Data scientist</em> (externo)</td>
 <td>H4, H5</td>
 </tr>
 <tr>
 <td><strong>H7</strong></td>
-<td>100 % de lotes con trazabilidad completa; 3 no conformidades cerradas</td>
-<td>60 h de calidad, auditoría externa</td>
-<td>Responsable de calidad</td>
-<td>H5</td>
+<td><strong>100 %</strong> de lotes con trazabilidad completa en la aplicación; 3 no conformidades cerradas</td>
+<td>60 h de calidad y desarrollo, auditoría externa</td>
+<td>Responsable de calidad + dev fullstack</td>
+<td>H1, H5</td>
 </tr>
 <tr>
 <td><strong>H8</strong></td>
@@ -1742,9 +1800,13 @@ plazo, que es donde fallan los planes que sólo cuentan el principio y el final.
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Por qué el responsable nunca es «sistemas»</p>
-<p>El responsable del hito <strong>H7</strong> es calidad, no sistemas: porque lo que se entrega es
-trazabilidad y el cierre de no conformidades, que son objetivos de calidad. Sistemas
-construye; calidad responde. <strong>El jefe del proceso es quien responde del resultado.</strong></p>
+<p>El responsable del hito <strong>H7</strong> es calidad, con el desarrollo como apoyo: porque lo que se
+entrega es trazabilidad y el cierre de no conformidades, que son objetivos de calidad.
+Sistemas construye; calidad responde. <strong>El jefe del proceso es quien responde del
+resultado.</strong></p>
+<p>Y al revés: el responsable de <strong>H4</strong> es OT, no desarrollo, porque <strong>comprar y colocar los
+sensores no es software</strong>. El equipo de DAW desarrolla el <em>subscriptor</em> que consume lo que
+el <em>gateway</em> publica, pero no es dueño del sensor.</p>
 </div>
 <h2 id="24-gobernanza">2.4 Gobernanza</h2>
 <table>
@@ -1765,9 +1827,9 @@ construye; calidad responde. <strong>El jefe del proceso es quien responde del r
 </tr>
 <tr>
 <td><strong>PMO de transformación</strong></td>
-<td>1 project manager, 1 analyst de datos, 1 sysadmin</td>
+<td>1 <em>project manager</em>, 1 analista de datos, 1 sysadmin</td>
 <td>Semanal</td>
-<td>Seguimiento de hitos, riesgos, consolidation de indicadores</td>
+<td>Seguimiento de hitos, riesgos, consolidación de indicadores</td>
 </tr>
 <tr>
 <td><strong>Business owners</strong></td>
@@ -1779,16 +1841,20 @@ construye; calidad responde. <strong>El jefe del proceso es quien responde del r
 <td><strong>Champions de turno</strong></td>
 <td>1 por turno (4 en total) + jefe de mantenimiento</td>
 <td>Semanal</td>
-<td>Recogen resistencia real, tester del dato, enlace con la plantilla</td>
+<td>Recogen resistencia real, testean el dato, hacen de enlace con la plantilla</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">El dato que decide el modelo de gobierno</p>
 <p>Hay <strong>1 solo champion identificado</strong> y <strong>0 perfiles de datos en plantilla</strong>. Eso hace que el
-comité dirección tenga que aprobar <strong>contratar o formar al menos una persona de datos antes
+comité de dirección tenga que aprobar <strong>contratar o formar al menos una persona de datos antes
 del mes 3</strong>, porque el H3 (cuadro de mando) no se puede construir con el software: se
 construye con alguien que entienda los datos.</p>
+<p>Y hay una segunda decisión que el comité tiene que tomar: <strong>quién responde de la red</strong>. Hoy
+la red de planta es responsabilidad de sistemas, que es un perfil de ASIR, pero el plan
+necesita que alguien de IT se siente a <strong>priorizar el tráfico de la aplicación</strong> en la red
+de fábrica. Sin eso, el H2 puede estar perfecto y seguir sin notarse.</p>
 </div>
 <h2 id="25-riesgos">2.5 Riesgos</h2>
 <table>
@@ -1813,10 +1879,10 @@ construye con alguien que entienda los datos.</p>
 </tr>
 <tr>
 <td>R2</td>
-<td><strong>El proyecto se desvía a "modo MES"</strong> y se personaliza por cliente, como en 2019 y 2022</td>
+<td><strong>Se abre el alcance</strong>: la intranet crece hasta ser un MES, como en 2019 y 2022</td>
 <td>Media</td>
 <td>Alto</td>
-<td><strong>Alcance cerrado en el contrato</strong>: 1 línea, 1 producto, cero parametrizaciones por cliente. Cualquier personalización se tramita como proyecto nuevo</td>
+<td><strong>Alcance cerrado</strong>: la intranet sigue siendo una intranet. Lo que no cabe en el H1-H3, no entra. Cualquier ampliación se tramita como proyecto nuevo</td>
 <td>PMO</td>
 </tr>
 <tr>
@@ -1824,7 +1890,7 @@ construye con alguien que entienda los datos.</p>
 <td>Los <strong>CNC de 5 ejes no exponen datos</strong> (protocolos propietarios)</td>
 <td>Alta</td>
 <td>Medio</td>
-<td>Compra de <strong>pasarelas industriales</strong> (gateway) que traduce el protocolo a OPC-UA. Presupuesto de contingency del 12 %</td>
+<td>Compra de <strong>pasarelas industriales</strong> (<em>gateway</em>) que traduce el protocolo a OPC-UA. Presupuesto de contingencia del 12 %</td>
 <td>Responsable de OT</td>
 </tr>
 <tr>
@@ -1832,7 +1898,7 @@ construye con alguien que entienda los datos.</p>
 <td><strong>No hay perfil de datos</strong> en plantilla</td>
 <td>Alta</td>
 <td>Alto</td>
-<td>Contratar 1 analyst de datos en el mes 1; formación cruzada de 2 técnicos de mantenimiento</td>
+<td>Contratar 1 analista de datos en el mes 1; formación cruzada de 2 técnicos de mantenimiento</td>
 <td>Dirección</td>
 </tr>
 <tr>
@@ -1840,7 +1906,7 @@ construye con alguien que entienda los datos.</p>
 <td><strong>El histórico de fallos no se digitaliza a tiempo</strong> y el predictivo (H6) no tiene datos</td>
 <td>Media</td>
 <td>Alto</td>
-<td>H3 y H4 exigen <strong>registrar</strong> desde el mes 2; el predictivo solo arranca cuando hay 6 meses de histórico</td>
+<td>H1 y H4 exigen <strong>registrar</strong> desde el mes 2; el predictivo solo arranca cuando hay 6 meses de histórico</td>
 <td>PMO</td>
 </tr>
 <tr>
@@ -1856,8 +1922,24 @@ construye con alguien que entienda los datos.</p>
 <td>El competidor con gemelo digital <strong>gana un cliente Tier-1</strong></td>
 <td>Media</td>
 <td>Muy alto</td>
-<td>Los 3 objetivos de O4 y O5 son la <strong>defensa</strong>: sin trazabilidad no se puede factar a esos clientes</td>
+<td>Los objetivos O4 y O5 son la <strong>defensa</strong>: sin trazabilidad no se puede factar a esos clientes</td>
 <td>Dirección</td>
+</tr>
+<tr>
+<td>R8</td>
+<td><strong>La validación en servidor rompe la intranet</strong> y el personal vuelve al papel</td>
+<td>Media</td>
+<td>Alto</td>
+<td><strong>Despliegue en modo sombra</strong>: primero se valida en paralelo sin rechazar nada, se registra el error y se avisa; sólo cuando la tasa de rechazo es razonable se pasa a rechazar</td>
+<td>Dev fullstack</td>
+</tr>
+<tr>
+<td>R9</td>
+<td><strong>La red de planta estrangula la aplicación</strong> y el H2 no se nota</td>
+<td>Media</td>
+<td>Medio</td>
+<td>El H2 se mide en la <strong>red real de planta</strong>, no en un laboratorio. La priorización de tráfico (QoS) se escala a IT con el H2 como evidencia</td>
+<td>IT + dev frontend</td>
 </tr>
 </tbody>
 </table>
@@ -1867,6 +1949,9 @@ construye con alguien que entienda los datos.</p>
 fracasar el plan, y por eso tienen responsable de dirección y no de sistemas. «Que el
 proveedor no entregue a tiempo» es un riesgo de manual; «que volvamos a comprar software
 sin datos debajo» es el riesgo real de esta empresa.</p>
+<p>Y <strong>R8 es el riesgo más interesante de todos</strong>, porque es el que tiene que ver el propio
+equipo: un plan que valida en servidor y rompe la herramienta el primer día es un plan que
+pierde la poca confianza que la plantilla. La mitigación no es técnica, es de despliegue.</p>
 </div>
 <hr />
 <h1 id="fase-3-ejecucion-y-gestion-del-cambio">FASE 3 · Ejecución y gestión del cambio</h1>
@@ -1883,19 +1968,19 @@ sin datos debajo» es el riesgo real de esta empresa.</p>
 <tbody>
 <tr>
 <td><strong>Pilotaje</strong></td>
-<td>I1 + I2 + I3 en la línea 1 únicamente, con 12 operarios</td>
+<td>I1 (validación) e I2 (peso) en <strong>una línea y un turno</strong>, con 12 operarios</td>
 <td>Meses 1-4</td>
-<td>90 % de las microparadas registradas</td>
+<td>Tasa de rechazo por validación &lt; 2 %; LCP ≤ 2,0 s en la red de planta</td>
 </tr>
 <tr>
 <td><strong>Despliegue</strong></td>
-<td>I4 + I5 en la línea 1 y en el turno de noche</td>
+<td>I2 e I3 en toda la intranet, e I4 en la línea 1</td>
 <td>Meses 5-10</td>
-<td>98 % de captura; ERP alimentado con producción</td>
+<td>98 % de captura; una consulta por parte de trabajo</td>
 </tr>
 <tr>
 <td><strong>Escalado</strong></td>
-<td>I6 + I7 + inicio de planta 2</td>
+<td>I5, I6, I7 e inicio de planta 2</td>
 <td>Meses 11-18</td>
 <td>Trazabilidad al 100 %; alertas predictivas operativas</td>
 </tr>
@@ -1903,10 +1988,16 @@ sin datos debajo» es el riesgo real de esta empresa.</p>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Dónde se aprende</p>
-<p>El piloto de los meses 1-4 es la fase más barata de equivocarse. El aprendizaje más valioso
-es concreto: <strong>si el operario introduce el código QR en menos de 3 segundos, funciona; si
-tarda más, se busca una solución distinta</strong>. Ese dato se mide en el piloto y decide el
-diseño de la despliegue.</p>
+<p>El piloto de los meses 1-4 es la fase más barata de equivocarse, y tiene <strong>dos aprendizajes
+distintos</strong> que no se pueden obtener de otra forma:</p>
+<ol>
+<li><strong>De la validación (R8):</strong> si el servidor rechaza el 15 % de las partes de trabajo, el
+   esquema está mal y hay que relajarlo. Ese dato <strong>sólo</strong> se obtiene con operarios reales
+   escribiendo partes reales.</li>
+<li><strong>Del rendimiento (R9):</strong> si el LCP baja de 4,4 s a 2,0 s en el laboratorio del equipo pero
+   en la red de planta sigue en 3,8 s, el problema no era la aplicación sino la red. Ese
+   dato <strong>sólo</strong> se obtiene midiendo en la red de planta.</li>
+</ol>
 </div>
 <h2 id="32-gestion-del-cambio">3.2 Gestión del cambio</h2>
 <table>
@@ -1923,11 +2014,11 @@ diseño de la despliegue.</p>
 </tr>
 <tr>
 <td><strong>Formación</strong></td>
-<td>3 h por turno en H2 (código QR), 8 h para los 4 técnicos en H4 (lectura de sensores), formación por rol con manual de 4 páginas en el Pocket de cada operario</td>
+<td>2 h por turno en H1 (qué cambia al firmar una parte), 2 h por turno en H2 (la nueva interfaz), 8 h para los 4 técnicos en H4 (lectura de sensores), manual de 4 páginas en el Pocket de cada operario</td>
 </tr>
 <tr>
 <td><strong>Incentivos</strong></td>
-<td>El OEE de la línea pasa a formar parte de la <strong>concertación del turno</strong>: el equipo que mejora el OEE participa en el reparto de productivity. Sin esto, el dato se ve como el KPI de la empresa sobre el operario</td>
+<td>El OEE de la línea pasa a formar parte de la <strong>concertación del turno</strong>: el equipo que mejora el OEE participa en el reparto de productividad. Sin esto, el dato se ve como el KPI de la empresa sobre el operario</td>
 </tr>
 <tr>
 <td><strong>Champions</strong></td>
@@ -1935,24 +2026,27 @@ diseño de la despliegue.</p>
 </tr>
 <tr>
 <td><strong>Atención a la resistencia</strong></td>
-<td>Entrevistas individuales antes de H2 con los 12 operarios del piloto. Motivos previstos: pérdida de control, carga extra, miedo al seguimiento. Se responde con formación, con el compromiso escrito de no usarlo para evaluar personas y con el ciclo de incentivos</td>
+<td>Entrevistas individuales antes de H1 con los 12 operarios del piloto. Motivos previstos: pérdida de control, carga extra, miedo al seguimiento. Se responde con formación, con el compromiso escrito de no usarlo para evaluar personas y con el ciclo de incentivos</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">La resistencia casi siempre es legítima</p>
 <p>El dato de clima digital (2,1/5) dice que esta plantilla <strong>ya tiene motivos para desconfiar</strong>.
-Un plan que llega con un software nuevo y unoplano de cumplimiento es un plan que va a
-funcionar contra ellos. La respuesta aquí no es comunicar más, es <strong>cambiar el sistema para que les
-apporten</strong>: incentives por turno, planificación real y la trazabilidad que les evita
-reconstructions de 3 semanas de historial.</p>
+Un plan que llega con un software nuevo y un plan de cumplimiento es un plan que va a
+funcionar contra ellos. La respuesta aquí no es comunicar más, es <strong>cambiar el sistema para que
+les aporten</strong>: incentivos por turno, planificación real y la trazabilidad que les evita
+reconstrucciones de 3 semanas de historial.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">El punto de fricción inevitable: el doble registro</p>
 <p>Durante el piloto, la línea 1 <strong>seguirá rellenando la hoja de producción en papel</strong> junto al
 sistema digital. El doble registro es una fuente de discrepancia entre datos y una fuente de
 resistencia. Se asume de forma explícita, con fecha de fin (mes 5) y con el criterio de que
-<strong>el sistema digital es el que vale</strong>: si las cifras no coinciden, la digital manda.</p>
+<strong>el sistema digital es el que vale</strong>: si las cifras no coinciden, manda el digital.</p>
+<p>Y hay un segundo doble registro que sólo aparece en este plan: durante el H1, la validación
+se aplica <strong>en modo sombra</strong>, es decir, <strong>se registra el error pero no se rechaza nada</strong>. El
+operario no se entera hasta que la tasa de rechazo es razonable.</p>
 </div>
 <h2 id="33-metodologia-de-trabajo">3.3 Metodología de trabajo</h2>
 <table>
@@ -1965,14 +2059,19 @@ resistencia. Se asume de forma explícita, con fecha de fin (mes 5) y con el cri
 </thead>
 <tbody>
 <tr>
-<td>H1-H4 (red, QR, sensores)</td>
-<td><strong>Scrum</strong> en sprints de 2 semanas</td>
-<td>Iteración rápida, ajuste con los operarios</td>
+<td>H1-H3 (validación, peso, consultas)</td>
+<td><strong>Scrum</strong> en <em>sprints</em> de 2 semanas</td>
+<td>Iteración rápida y ajuste con los operarios en cada entrega</td>
 </tr>
 <tr>
-<td>H5 (MES)</td>
+<td>H4 (<em>gateway</em> y captura)</td>
+<td><strong>Scrum</strong>, con entregas integra <strong>semanales</strong></td>
+<td>Dependencia técnica con OT, pero el <em>subscriptor</em> es desarrollo</td>
+</tr>
+<tr>
+<td>H5 (integración con el ERP)</td>
 <td><strong>Incrementos con entrega cada 4 semanas</strong></td>
-<td>Un MES no se entrega entero: se entrega por módulo</td>
+<td>Una integración no se entrega entera: se entrega por endpoint</td>
 </tr>
 <tr>
 <td>H6 (gemelo digital)</td>
@@ -1988,8 +2087,9 @@ resistencia. Se asume de forma explícita, con fecha de fin (mes 5) y con el cri
 </table>
 <div class="admonition note">
 <p class="admonition-title">Ágil no es improvisar</p>
-<p>La agilidad exige <strong>más</strong> disciplina: Definition of Done, retrospectivas, y un backlog
-visible para la plantilla. Sin eso, «ágil» es sólo una forma de dejar cosas sin terminar.</p>
+<p>La agilidad exige <strong>más</strong> disciplina, no menos: Definition of Done, ceremonias, retrospectivas,
+y un <em>backlog</em> visible para la plantilla. Sin eso, «ágil» es sólo una forma de dejar cosas sin
+terminar.</p>
 </div>
 <hr />
 <h1 id="fase-4-medicion-y-mejora-continua">FASE 4 · Medición y mejora continua</h1>
@@ -2009,42 +2109,51 @@ visible para la plantilla. Sin eso, «ágil» es sólo una forma de dejar cosas 
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>Desviación entre el OEE automático y el declarado</strong></td>
+<td><strong>% de endpoints de escritura con validación en servidor y auditoría</strong></td>
 <td>O1</td>
-<td>13 pts (61 % real / 74 % declarado)</td>
-<td>≤ 2 pts</td>
-<td>Cálculo estándar (disponibilidad × rendimiento × calidad) sobre datos del MES, media móvil 7 días, contrastado con el OEE que declara producción. El cálculo automático sustituye a la hoja manual</td>
-<td>Semanal</td>
+<td>0 %</td>
+<td>100 %</td>
+<td>Revisión de código de los 4 endpoints + prueba de escritura con datos inválidos</td>
+<td>Quincenal</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>% de paro registrado</strong></td>
+<td><strong>LCP de la parte de trabajo</strong> (móvil, red de planta)</td>
 <td>O2</td>
-<td>66 % (1.386 de 2.100 h)</td>
-<td>≥ 98 %</td>
-<td>Eventos de paro con duración &gt; 30 s registrados por los sensores, contrastados con el parte de turno, sobre el downtime no planificado de la línea. Se acepta un 2 % de desviación por eventos de duración indetectable</td>
+<td>4,4 s</td>
+<td>≤ 2,0 s</td>
+<td>Lighthouse 12.4, Chrome 130, perfil <em>Mobile</em>, throttling de red de planta (3G), 5 ejecuciones, mediana. Se mide <strong>desde la red de fábrica</strong>, no desde la oficina</td>
 <td>Semanal</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Downtime no planificado</strong></td>
+<td><strong>Consultas a PostgreSQL por parte de trabajo</strong></td>
 <td>O3</td>
-<td>2.100 h/año</td>
-<td>≤ 1.450 h/año</td>
-<td>Registro de averías del MES: hora de inicio, hora de fin, código de fallo, causa. Media móvil anualizada</td>
+<td>27</td>
+<td>≤ 8</td>
+<td>Registro de consultas (<code>pg_stat_statements</code>) sobre una semana de producción</td>
 <td>Mensual</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>% de lotes con trazabilidad completa</strong></td>
+<td><strong>% de paro registrado</strong></td>
 <td>O4</td>
-<td>0 %</td>
-<td>100 %</td>
-<td>Auditoría mensual de 30 lotes sobre el MES: máquina, operario, parámetros de proceso y motivo de rechazo presentes en los 4 campos</td>
-<td>Mensual</td>
+<td>66 % (1.386 de 2.100 h)</td>
+<td>≥ 98 %</td>
+<td>Eventos de paro con duración &gt; 30 s recibidos por el <em>subscriptor</em> MQTT, contrastados con el parte de turno</td>
+<td>Semanal</td>
 </tr>
 <tr>
 <td>5</td>
+<td><strong>% de lotes con trazabilidad completa</strong></td>
+<td>O5</td>
+<td>0 %</td>
+<td>100 %</td>
+<td>Auditoría mensual de 30 lotes sobre la aplicación: máquina, operario, parámetros de proceso y motivo de rechazo presentes en los 4 campos</td>
+<td>Mensual</td>
+</tr>
+<tr>
+<td>6</td>
 <td><strong>No conformidades mayores IATF 16949</strong></td>
 <td>O5</td>
 <td>3</td>
@@ -2053,7 +2162,16 @@ visible para la plantilla. Sin eso, «ágil» es sólo una forma de dejar cosas 
 <td>Semestral</td>
 </tr>
 <tr>
-<td>6</td>
+<td>7</td>
+<td><strong>Cobertura de tests</strong> del producto digital</td>
+<td>transversal</td>
+<td>12 %</td>
+<td>≥ 60 %</td>
+<td><code>nyc report</code> sobre la suite, en la integración continua</td>
+<td>Quincenal</td>
+</tr>
+<tr>
+<td>8</td>
 <td><strong>Horas de formación por persona de planta</strong></td>
 <td>transversal</td>
 <td>0 h en 3 años</td>
@@ -2062,29 +2180,32 @@ visible para la plantilla. Sin eso, «ágil» es sólo una forma de dejar cosas 
 <td>Trimestral</td>
 </tr>
 <tr>
-<td>7</td>
-<td><strong>% de adopción: operarios que registran la parada en menos de 60 s</strong></td>
+<td>9</td>
+<td><strong>% de adopción: operarios que firman la parte en menos de 60 s</strong></td>
 <td>transversal</td>
 <td>0 % (no existe)</td>
 <td>≥ 90 %</td>
-<td>Registro de eventos en el MES</td>
+<td>Registro de eventos en la aplicación</td>
 <td>Mensual</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition info">
-<p class="admonition-title">Por qué hay siete indicadores para cinco objetivos</p>
-<p>Los indicadores 6 y 7 son <strong>de bloque de personas</strong>, y no son decorativos: el 7 es el indicador
-que <strong>anticipa el fracaso</strong>. Un proyecto con el 60 % de adopción real está a punto de fracasar
-aunque los indicadores técnicos cuadren. Sin el 7, el plan se entera del problema cuando ya
+<p class="admonition-title">Por qué hay nueve indicadores para cinco objetivos</p>
+<p>Los indicadores 7, 8 y 9 son <strong>transversales</strong>, y no son decorativos: el 9 es el que
+<strong>anticipa el fracaso</strong>. Un proyecto con el 60 % de adopción real está a punto de fracasar
+aunque los indicadores técnicos cuadren. Sin el 9, el plan se entera del problema cuando ya
 no tiene arreglo.</p>
+<p>Y el 7 es particular de DAW: <strong>la cobertura de tests es el indicador que avisa de que el
+H1, que toca la validación, no va a romper nada</strong>. Sin él, el equipo se entera de que el
+código estaba mal cuando el operario ya ha perdido el turno.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Cada indicador tiene su línea base medida</p>
-<p>Los siete tienen línea base <strong>con método</strong>, los siete se pueden recalcular con la misma
+<p>Los nueve tienen línea base <strong>con método</strong>, los nueve se pueden recalcular con la misma
 herramienta con la que se midieron al inicio, y <strong>cada uno está asociado a un objetivo</strong>. El
-indicador 1 es el que más se vigila: sin él, el OEE «automático» podría estar sesgado por el
-mismo criterio de microparadas que la hoja manual.</p>
+indicador 2 es el que más se vigila, y con una condición: <strong>se mide siempre en la red de
+planta</strong>. Un LCP de 1,8 s medido desde la oficina es un dato que no sirve para decidir nada.</p>
 </div>
 <h2 id="42-impacto-esperado">4.2 Impacto esperado</h2>
 <h3 id="beneficios-esperados">Beneficios esperados</h3>
@@ -2101,7 +2222,7 @@ mismo criterio de microparadas que la hoja manual.</p>
 reducción de 650 h/año se apoya en el gemelo digital del CNC crítico (H6), que <strong>es el hito
 con más incertidumbre del plan</strong>. Si H6 se retrasa un trimestre, el ahorro se retrasa con
 él.</p>
-<p>Fíjate además en el reparto: <strong>el 99 % del ahorro viene de un solo objetivo</strong> (O3). Los
+<p>Fíjate además en el reparto: <strong>el 99 % del ahorro viene de un solo objetivo</strong> (O4). Los
 otros dos aportan unos 6.400 € al año. Es un plan muy asimétrico, y eso hay que decirlo:
 <strong>si H6 falla, el plan no ha valido el dinero</strong>, aunque haya mejorado la trazabilidad, que
 es su otro valor.</p>
@@ -2113,6 +2234,15 @@ año 1 es de <strong>6.446 €</strong> (retrabajos + lead time), que depende de
 La cifra de 948.946 € es el <strong>potencial a pleno rendimiento</strong>, alcanzable en el año 3,
 cuando el gemelo digital ya esté en operación y con histórico.</p>
 </div>
+<p><strong>De riesgo evitado.</strong> Este es el beneficio que <strong>no aparece en la cuenta de arriba</strong> y que, en el
+perfil de DAW, es probablemente el más importante: <strong>evitar que se falsifique una parte de
+trabajo</strong>.</p>
+<p>El valor de una línea de datos no está en lo que cuesta, sino en lo que <strong>evita que pase</strong>. Si
+una pieza defectuosa sale de la planta con una parte de trabajo falsificada, la trazabilidad
+deja de servir para nada: la auditoría deja de poder reconstruir el lote, y las 3 no conformidades
+mayores dejan de ser un problema de mejora continua para pasar a ser un problema de <strong>credibilidad
+ante el cliente</strong>. Ese daño no tiene una cifra limpia, y precisamente por eso no se puede meter
+en la tabla de arriba sin falsearla. Se dice en texto, y con nombre.</p>
 <p><strong>De cumplimiento.</strong> Con O4 y O5 se cierra la exposición de la certificación IATF 16949. Con la
 certificación en riesgo, el riesgo no es una multa: es <strong>el 62 % de la facturación</strong> de
 automoción en juego.</p>
@@ -2122,8 +2252,9 @@ la diferencia entre un proyecto que se sostiene y uno que se apaga en el cambio 
 planta.</p>
 <p><strong>De sostenibilidad.</strong> La línea de mecanizado emite ~1,9 t CO₂e/año. Reducir un 31 % el downtime
 no planificado y un 27 % los retrabajos reduce la energía asociada a la producción defectuosa y
-el consumo de material rehecho. Es un efecto secundario <strong>no incluido como objetivo</strong>, y no se
-presenta como tal.</p>
+el consumo de material rehecho. La intranet, además, pasa de 3,4 MB a 1,8 MB por página, lo que
+reduce la energía de la entrega de contenido en la red de planta. Es un efecto secundario <strong>no
+incluido como objetivo</strong>, y no se presenta como tal.</p>
 <h3 id="riesgos-y-oportunidades">Riesgos y oportunidades</h3>
 <table>
 <thead>
@@ -2135,19 +2266,23 @@ presenta como tal.</p>
 <tbody>
 <tr>
 <td><strong>Riesgo</strong></td>
-<td>La resistances de la plantilla (R1) se manifiesta en el H2: el operario no introduce el código QR porque "no le compensa". <strong>Mitigación</strong>: medir el tiempo real de introducción en el piloto y, si supera los 3 s, sustituir por lecturaNFC o escaneo automático en la puerta de la máquina</td>
+<td>La resistencia de la plantilla (R1) se manifiesta en el H1: el operario no firma la parte si el sistema le devuelve errores. <strong>Mitigación</strong>: despliegue en <strong>modo sombra</strong>, con el registro del error y sin rechazo, hasta que la tasa de rechazo sea razonable</td>
 </tr>
 <tr>
 <td><strong>Riesgo</strong></td>
-<td>El OEE "automático" puede <strong>no coincidir</strong> con el OEE manual durante el piloto, y ese desacuerdo, sin explicar, destruye la credibilidad del sistema. <strong>Mitigación</strong>: publicar el criterio de microparadas (≥ 30 s) en el panel de planta, y explicar en qué se diferencia del criterio manual</td>
+<td>El H2 se mide desde la oficina y da bien, pero en la red de planta sigue igual (R9). <strong>Mitigación</strong>: el LCP se mide <strong>siempre desde la red de fábrica</strong>, y si no mejora, el problema es de red: se escala a IT con el dato como evidencia</td>
 </tr>
 <tr>
 <td><strong>Riesgo</strong></td>
-<td>Un cliente Tier-1 exige el gemelo digital <strong>antes</strong> de que el plan lo tenga. <strong>Mitigación</strong>: comunicar en el roadmap a los 3 clientes principales el H6 (mes 12-15) y, en el peor caso, comunicar el <strong>estado real</strong> de la planta, que ya es mejor que el de 2019</td>
+<td>El H1 rompe la intranet y el personal vuelve al papel. <strong>Mitigación</strong>: modo sombra + formación de 2 h por turno antes de activar el rechazo</td>
+</tr>
+<tr>
+<td><strong>Riesgo</strong></td>
+<td>Un cliente Tier-1 exige el gemelo digital <strong>antes</strong> de que el plan lo tenga. <strong>Mitigación</strong>: comunicar en la hoja de ruta a los 3 clientes principales el H6 (mes 12-15) y, en el peor caso, comunicar el <strong>estado real</strong> de la planta, que ya es mejor que el de 2019</td>
 </tr>
 <tr>
 <td><strong>Oportunidad</strong></td>
-<td>La trazabilidad completa permite <strong>vender la capacidad instalada</strong> con SLA (el frente D que queda fuera), que es la vía natural de diversificación de un proveedor Tier-2</td>
+<td>La trazabilidad completa permite <strong>vender la capacidad instalada</strong> con SLA (el frente que queda fuera), que es la vía natural de diversificación de un proveedor Tier-2</td>
 </tr>
 <tr>
 <td><strong>Oportunidad</strong></td>
@@ -2170,7 +2305,7 @@ presenta como tal.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>La coherencia interna:</strong> la ficha dice 118 personas y 34 máquinas; todo lo demás debe cuadrar</td>
+<td><strong>La coherencia interna:</strong> la ficha dice 118 personas, 34 máquinas y 3 personas de desarrollo; todo lo demás debe cuadrar</td>
 <td>Copiar este ejemplo: los datos son de otra empresa</td>
 </tr>
 <tr>
@@ -2182,8 +2317,12 @@ presenta como tal.</p>
 <td>Empezar por el MES, como en 2019 y 2022</td>
 </tr>
 <tr>
-<td><strong>El límite del alcance:</strong> 1 línea, 1 producto, 0 parametrizaciones por cliente</td>
-<td>Un MES «generalista» para toda la empresa, con un presupuesto de 1,6 M€</td>
+<td><strong>Que los objetivos sean del perfil que los ejecuta:</strong> los cinco son decidibles por el equipo de DAW</td>
+<td>Meter la segmentación de red como objetivo del equipo de desarrollo</td>
+</tr>
+<tr>
+<td><strong>El límite del alcance:</strong> la intranet sigue siendo una intranet, 1 línea, 1 producto, 0 parametrizaciones por cliente</td>
+<td>Convertir la intranet en un MES «generalista», con un presupuesto de 1,6 M€</td>
 </tr>
 <tr>
 <td><strong>La honestidad sobre la incertidumbre:</strong> el hito de mayor riesgo es el que más se aporta al año 1</td>
@@ -2197,15 +2336,28 @@ presenta como tal.</p>
 <td><strong>Un plan modesto:</strong> 5 objetivos en 18 meses para una empresa de 118 personas</td>
 <td>14 hitos en 9 meses</td>
 </tr>
+<tr>
+<td><strong>Medir en el entorno real:</strong> el LCP se mide en la red de planta, no en la oficina</td>
+<td>Validar el rendimiento en un laboratorio y declarar el objetivo cumplido</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition question">
 <p class="admonition-title">Sobre el número de objetivos</p>
 <p>Aquí se usan <strong>cinco</strong>, y salen de los cinco problemas del caso. La alternativa sería
-<strong>fusionar O1 y O2</strong> en un único objetivo («medir la línea en tiempo real») y dejar un solo
-indicador, aceptando que el % de cobertura de captura deja de tener meta propia. Lo que no es
-negociable es que <strong>cada objetivo tenga su indicador y que los indicadores midan cosas
-distintas</strong>.</p>
+<strong>fusionar O2 y O3</strong> en un único objetivo («que la aplicación sea rápida y eficiente») y dejar
+un solo indicador, aceptando que el LCP y el número de consultas dejan de tener meta propia.
+Lo que no es negociable es que <strong>cada objetivo tenga su indicador y que los indicadores midan
+cosas distintas</strong>.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Lo que este plan NO es</p>
+<p>Este plan <strong>no</strong> es un plan de implantación de un MES, ni un plan de compra de sensores, ni un
+plan de segmentación de la red de fábrica. Es un plan de <strong>mejora del producto digital</strong> que la
+empresa ya tiene, y que es la única pieza del sistema que el equipo de desarrollo puede
+cambiar por sí mismo.</p>
+<p>Esa es la diferencia con 2019 y con 2022: entonces se compró software para una planta que no
+estaba conectada. Ahora se mejora la aplicación de una planta que ya se está conectando.</p>
 </div>
 
 
