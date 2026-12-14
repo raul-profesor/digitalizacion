@@ -6,8 +6,6 @@ icon: material/clipboard-text-outline
 
 # El plan de transformación digital
 
-**Módulo:** Digitalización aplicada al sistema producto · Desarrollo de Aplicaciones Web (DAW)
-
 !!! abstract "El encuadre: de dónde viene este material"
 
     El procedimiento de un plan de transformación digital es **universal**: lo aplica una
@@ -34,8 +32,7 @@ icon: material/clipboard-text-outline
     | [Este documento](01_Que_debe_contener_un_plan.md) | La explicación teórica: qué es un plan, por qué y cómo se hace |
     | [Caso de referencia](02_Caso_GrupoFerreyo.md) | Grupo Ferreyo SL: la situación de partida sobre la que decidir |
     | [Procedimiento aplicado](03_Ejemplo_Plan_Transformacion_Digital.md) | El mismo procedimiento resuelto sobre ese caso |
-    | [Test en formato GIFT](04_Test_Plan_Transformacion_Digital.gift) | 50 preguntas: 20 sobre las motivaciones del plan y 30 sobre esta explicación teórica |
-
+    
 ## 1. Qué es un plan de transformación digital
 
 Es un **documento estratégico de dirección** que fija **qué va a cambiar** en la organización
@@ -44,16 +41,19 @@ ha funcionado**.
 
 !!! abstract "La diferencia entre un plan y un proyecto tecnológico"
 
-    Un proyecto tecnológico es **una herramienta**: un ERP, un MES, un gemelo digital, un lago de
-    datos. Un plan de transformación digital es **el mapa completo**: qué procesos se rediseñan,
+    + Un proyecto tecnológico es **una herramienta**: un ERP (Enterprise Resource Planning), un MES (Manufacturing Execution System), un gemelo digital, un lago de datos (data lake). 
+    
+    + Un plan de transformación digital es **el mapa completo**: qué procesos se rediseñan,
     qué datos se generan, qué personas cambian su forma de trabajar, qué se deja fuera y en qué
     plazos. El ERP es una línea del plan; el plan es el documento.
 
 !!! warning "El error que más caro sale"
 
-    Confundir **digitalización** con **transformación digital**. Digitalizar es aplicar
+    Confundir **digitalización** con **transformación digital**.
+
+    + Digitalizar es aplicar
     herramientas digitales a una tarea: poner un CRM, escanear albaranes, montar una web.
-    Transformar es cambiar el **modelo de operación** de la empresa y, con él, su estructura, sus
+    + Transformar es cambiar el **modelo de operación** de la empresa y, con él, su estructura, sus
     procesos y su cultura. Se puede digitalizar al 100 % una empresa y seguir exactamente igual.
 
 | Concepto | Qué cambia | Escala temporal |
@@ -93,6 +93,7 @@ priorización y el presupuesto.
 !!! tip "La pregunta que ordena las motivaciones"
 
     Ante dos motivaciones que tiran en direcciones distintas, hay que decidir **cuál manda**.
+
     La pregunta que resuelve casi todos los casos es: **¿el plan tiene que reducir costes
     (motivación 2 y 5) o tiene que abrir mercado (motivaciones 3, 4 y 10)?** Son dos lógicas
     distintas de priorización: la primera premia el impacto a corto plazo; la segunda, la
@@ -102,7 +103,7 @@ priorización y el presupuesto.
 
     «Queremos modernizarnos» no es una motivación: no indica contra qué competimos, con qué métrica
     se gana, ni qué se hace primero. Una motivación de transformación digital **nombra un dolor
-    concreto y un indicador**. «Reducir el OEE de la línea 3 del 61 % al 75 %» sí.
+    concreto y un indicador**: «Reducir el OEE de la línea 3 del 61 % al 75 %» sí.
 
 ### 2.2 Por qué no improvisar
 
@@ -140,10 +141,9 @@ se ejecuta; y por último se comprueba y se corrige.
 
 !!! warning "El error de orden más común"
 
-    Empezar por la fase 2. Escribir el objetivo («vamos a implantar un ERP») antes de haber
-    hecho el diagnóstico lleva a proyectos que no encajan con el proceso real. **La fase 1
-    sostiene a todas las demás**: sin saber cómo se trabaja hoy, no se puede rediseñar nada, ni
-    priorizar con criterio, ni medir la mejora.
+    Empezar por la fase 2. Escribir el objetivo («vamos a implantar un ERP») antes de haber hecho el diagnóstico lleva a proyectos que no encajan con el proceso real.
+    
+    **La fase 1 sostiene a todas las demás**: sin saber cómo se trabaja hoy, no se puede rediseñar nada, ni priorizar con criterio, ni medir la mejora.
 
 ---
 

@@ -128,10 +128,14 @@ controla. Todo lo que aparece en esta tabla es medible con herramientas del cicl
 
 !!! warning "El dato que reencuadra todo el caso"
 
-    El **servidor acepta cualquier JSON sin validar**. Es decir: **la frontera de confianza de la
+    El **servidor acepta cualquier JSON sin validar**.
+    
+    Es decir: **la frontera de confianza de la
     aplicación está mal puesta**. La intranet se usa en el taller, con tablets compartidos
     conectados a la red de fábrica, y cualquiera que alcance el servidor puede escribir una parte
-    de trabajo falsificada. Este no es un problema de OT ni de hardware: **es un error de
+    de trabajo falsificada.
+    
+    Este no es un problema de OT ni de hardware: **es un error de
     validación en el servidor**, y es exactamente del perfil de DAW.
 
 ### 2.4 Línea base de personas y cultura
@@ -162,10 +166,14 @@ impresiones: están medidos y localizados.**
 
 !!! warning "El antecedente que condiciona todo"
 
-    Los **dos intentos anteriores de MES (2019 y 2022) se abortaron**. Los motivos están
+    Los **dos intentos anteriores de MES (2019 y 2022) se abortaron**.
+    
+    Los motivos están
     documentados: presupuesto de 480.000 € que se disparó al 1,6 M€ por las personalizaciones
     por cliente, y ninguna integración real con la planta porque se guiaron por el **estado de la
-    máquina** y no por el estado de la pieza. **Cualquier plan que no responda a por qué fallaron
+    máquina** y no por el estado de la pieza.
+    
+    **Cualquier plan que no responda a por qué fallaron
     esos dos proyectos está condenado a repetirlos.**
 
 ---

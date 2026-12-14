@@ -6,8 +6,6 @@ icon: material/file-document-edit-outline
 
 # Procedimiento aplicado · Grupo Ferreyo SL
 
-**Módulo:** Digitalización aplicada al sistema producto · Desarrollo de Aplicaciones Web (DAW)
-
 !!! abstract "Qué es este documento"
 
     El [procedimiento](01_Que_debe_contener_un_plan.md) aplicado al [caso de
